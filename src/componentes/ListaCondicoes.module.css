@@ -1,0 +1,96 @@
+.lista {
+  display: grid;
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vazio {
+  color: var(--tinta-2);
+  font-size: var(--t-s);
+}
+
+.item {
+  display: grid;
+  justify-items: start;
+  gap: var(--e-2);
+  padding: var(--e-4);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.vencida {
+  border-color: var(--vermelho);
+  border-left-width: 4px;
+}
+
+.cabeca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.situacao {
+  padding: 2px var(--e-2);
+  border-radius: var(--raio);
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+.aberta {
+  background: var(--amarelo-fundo);
+  color: #7A5810;
+}
+
+.vencida .situacao,
+.situacao.vencida {
+  background: var(--vermelho-fundo);
+  color: var(--vermelho);
+}
+
+.cumprida {
+  background: var(--verde-fundo);
+  color: var(--verde);
+}
+
+.descricao {
+  font-weight: 500;
+}
+
+.detalhes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-6);
+  margin: 0;
+  font-size: var(--t-s);
+}
+
+.detalhes dt {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.detalhes dd {
+  margin: 0;
+}
+
+.evidencia {
+  font-size: var(--t-s);
+}
+
+.carimbo {
+  color: var(--tinta-2);
+}
+
+.formulario {
+  display: grid;
+  gap: var(--e-2);
+  width: 100%;
+}
+
+.acoes {
+  display: flex;
+  gap: var(--e-2);
+}

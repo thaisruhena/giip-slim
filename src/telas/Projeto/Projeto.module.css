@@ -1,0 +1,156 @@
+.tela {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.migalha {
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+}
+
+.cabecalho {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.titulo {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.orgao {
+  color: var(--tinta-2);
+}
+
+.indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-8);
+  margin: 0;
+}
+
+.indicadores > div {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.indicadores dd {
+  margin: 0;
+}
+
+.porte {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.abas {
+  display: flex;
+  gap: var(--e-1);
+  border-bottom: 1px solid var(--linha);
+}
+
+.aba {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  margin-bottom: -1px;
+  padding: var(--e-2) var(--e-4);
+  border-bottom: 2px solid transparent;
+  color: var(--tinta-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.aba:hover {
+  color: var(--tinta);
+}
+
+.abaAtiva {
+  border-bottom-color: var(--marca);
+  color: var(--marca);
+}
+
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--amarelo-fundo);
+  color: #7A5810;
+  font-size: var(--t-xs);
+  font-weight: 600;
+}
+
+/* Conteúdo das abas */
+.secoes {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.secao {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.duasColunas {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  gap: var(--e-8);
+  align-items: start;
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-4) var(--e-6);
+  margin: 0;
+}
+
+.dados > div {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.dados dd {
+  margin: 0;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+.texto2 {
+  color: var(--tinta-2);
+}
+
+/* Novo projeto */
+.novo {
+  display: grid;
+  gap: var(--e-6);
+  max-width: 560px;
+}
+
+.descricao {
+  color: var(--tinta-2);
+}
+
+.formNovo {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.campoNovo {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.acoesNovo {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--e-3);
+}

@@ -120,3 +120,112 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Campos de formulário */
+.entrada {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--e-3);
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  color: var(--tinta);
+  font: inherit;
+}
+
+textarea.entrada {
+  min-height: 88px;
+  padding: var(--e-2) var(--e-3);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+select.entrada {
+  padding-right: var(--e-8);
+}
+
+.entrada::placeholder {
+  color: var(--tinta-3);
+}
+
+.entrada[aria-invalid='true'] {
+  border-color: var(--vermelho);
+}
+
+.entrada:disabled {
+  background: var(--papel);
+  color: var(--tinta-2);
+}
+
+/* Botão secundário de perigo (arquivar): texto vermelho com borda, nunca sólido */
+.botao-perigo {
+  border-color: var(--vermelho);
+  color: var(--vermelho);
+}
+
+.botao-pequeno {
+  min-height: 32px;
+  padding: 0 var(--e-3);
+  font-size: var(--t-s);
+}
+
+.botao-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--marca);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Cartão padrão */
+.cartao {
+  padding: var(--e-6);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+/* Seções */
+.titulo-secao {
+  font-size: var(--t-l);
+  font-weight: 600;
+}
+
+/* Tabelas: cabeçalho em caixa pequena, divisórias finas, números à direita */
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-s);
+}
+
+.tabela th {
+  position: sticky;
+  top: 0;
+  padding: var(--e-2) var(--e-3);
+  border-bottom: 1px solid var(--linha-forte);
+  background: var(--cartao);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: var(--e-3);
+  border-bottom: 1px solid var(--linha);
+  vertical-align: middle;
+}
+
+.tabela .direita {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela tbody tr:hover {
+  background: var(--papel);
+}

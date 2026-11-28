@@ -1,0 +1,183 @@
+.tela {
+  display: grid;
+  gap: var(--e-8);
+}
+
+.secao {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.proximo {
+  display: grid;
+  gap: var(--e-3);
+  border-color: var(--marca);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+.nota {
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+}
+
+.formulario {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.cabeca {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.dimensao {
+  display: grid;
+  gap: var(--e-3);
+  min-width: 0;
+  margin: 0;
+  padding: var(--e-6);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.legenda {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  padding: 0 var(--e-2);
+  font-size: var(--t-l);
+  font-weight: 600;
+}
+
+.preliminar {
+  padding: 1px var(--e-2);
+  border: 1px solid var(--detalhe);
+  border-radius: var(--raio);
+  color: #7A5810;
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.linhaNota {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--e-4);
+  align-items: stretch;
+}
+
+.notas {
+  display: grid;
+  grid-template-columns: repeat(2, 48px);
+  gap: var(--e-2);
+  align-content: start;
+}
+
+.nota03 {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nota03 input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.nota03:has(input:focus-visible) {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+.notaEscolhida {
+  border-color: var(--marca);
+  background: var(--marca);
+  color: #fff;
+}
+
+.resultado {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.linhaResultado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-8);
+}
+
+.linhaResultado > div {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.condicao {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--e-3);
+}
+
+.campoCondicao {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.removerCondicao {
+  grid-column: 1 / -1;
+}
+
+.listaPendencias {
+  margin: var(--e-2) 0 0;
+  padding-left: var(--e-4);
+}
+
+.cartaoParecer {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.cabecaCartao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.notaPonderada {
+  margin-left: auto;
+  font-size: var(--t-s);
+}
+
+.dimLinha {
+  position: static;
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  font-size: var(--t-s);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta);
+  white-space: nowrap;
+}
+
+.justificativa {
+  white-space: pre-wrap;
+}
