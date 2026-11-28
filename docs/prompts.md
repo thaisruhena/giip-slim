@@ -13,7 +13,7 @@ Objetivo da Etapa 0: deixar o esqueleto publicado e o login funcionando.
 1. Criar o projeto React + TypeScript (strict) + Vite na raiz do repositório, com base '/giip-slim/' no vite.config, HashRouter, ESLint, Vitest e os scripts dev, build, test e lint do CLAUDE.md.
 2. Copiar modelos/github-deploy.yml para .github/workflows/deploy.yml e criar .github/workflows/ci.yml que roda lint, test e build em todo Pull Request.
 3. Criar src/styles/tokens.css e global.css com a identidade de docs/design.md (fontes via @fontsource) e o layout base: barra lateral com Painel, Banco de Projetos e Parâmetros (telas vazias com título) e rodapé.
-4. Criar src/dados/supabase.ts lendo VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY, e a tela Entrar com link mágico (signInWithOtp com shouldCreateUser: false, emailRedirectTo para a URL atual). Rotas protegidas: sem sessão, vai para Entrar. Depois do login, se o e-mail não estiver ativo em public.equipe (consultar com select; a RLS devolve vazio), mostrar "Seu e-mail não tem acesso. Fale com a equipe GIIP." e sair.
+4. Criar src/dados/supabase.ts lendo VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY, e a tela Entrar com link mágico (signInWithOtp com shouldCreateUser: false, emailRedirectTo para a URL atual). Rotas protegidas: sem sessão, vai para Entrar. Depois do login, se o e-mail não estiver ativo em public.equipe (consultar com select; a RLS devolve vazio), mostrar "Seu e-mail não tem acesso. Fale com a equipe GIIP." e sair.
 5. Uma página "Sobre" mostrando a versão e a data do build, para conferir se a publicação atualizou.
 6. Garantir .gitignore e .env.example conforme o kit. Nenhuma chave no código.
 O banco já foi criado com supabase/schema.sql — não altere o esquema nesta etapa.

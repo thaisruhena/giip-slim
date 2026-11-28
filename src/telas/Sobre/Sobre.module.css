@@ -1,0 +1,39 @@
+.tela {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.descricao {
+  max-width: 640px;
+  color: var(--tinta-2);
+}
+
+.lista {
+  display: grid;
+  max-width: 640px;
+  margin: 0;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: baseline;
+  gap: var(--e-4);
+  padding: var(--e-4) var(--e-6);
+}
+
+.item + .item {
+  border-top: 1px solid var(--linha);
+}
+
+.item dd {
+  margin: 0;
+}
+
+.mono {
+  font-family: var(--fonte-mono);
+  font-size: var(--t-s);
+}

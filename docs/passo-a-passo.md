@@ -27,7 +27,7 @@ Depois, quando criar a organização institucional: **Settings → General → T
    - **Redirect URLs:** adicione `https://SEU-USUARIO.github.io/giip-slim/**` e `http://localhost:5173/**`
 4. Guarde dois valores de **Project Settings → API** (ou **API Keys**):
    - **Project URL** (ex.: `https://abcd1234.supabase.co`)
-   - **anon public** ou **publishable key**
+   - **Publishable key** (começa com `sb_publishable_`)
    - ⚠️ A chave **service_role / secret** **nunca** é usada no projeto. Não copie, não cole em lugar nenhum.
 
 > O serviço de e-mail embutido do Supabase tem limite baixo de envios por hora e é pensado para teste: em geral só entrega para e-mails da própria equipe da conta Supabase. Para os próximos colegas, convide-os também como membros da organização no Supabase ou, mais adiante, configure um SMTP próprio (Authentication → Emails → SMTP). Confira a regra atual na documentação do Supabase quando for adicionar gente.
@@ -39,7 +39,7 @@ No repositório: **Settings → Secrets and variables → Actions → aba Variab
 | Nome | Valor |
 | --- | --- |
 | `VITE_SUPABASE_URL` | o Project URL |
-| `VITE_SUPABASE_ANON_KEY` | a chave anon/publishable |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | a Publishable key |
 
 (Ficam como "variáveis" porque são públicas por natureza; a proteção dos dados é a RLS do banco.)
 

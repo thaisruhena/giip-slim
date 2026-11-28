@@ -1,0 +1,19 @@
+.tela {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.descricao {
+  max-width: 640px;
+  color: var(--tinta-2);
+}
+
+.cartao {
+  display: grid;
+  gap: var(--e-2);
+  max-width: 640px;
+  padding: var(--e-6);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}

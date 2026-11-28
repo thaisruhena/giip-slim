@@ -1,0 +1,25 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Variáveis de ambiente locais: nunca versionar (só o .env.example vai para o GitHub)
+.env
+.env.*
+!.env.example
+
+# Planilhas com dados reais de projetos não vão para o repositório público
+*.xlsx
+*.xls
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
+.claude/launch.json
+
+# Sistema e editores
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
