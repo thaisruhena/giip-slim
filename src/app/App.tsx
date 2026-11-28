@@ -8,6 +8,7 @@ import { Historico } from '../telas/Projeto/Historico';
 import { NovoProjeto } from '../telas/Projeto/NovoProjeto';
 import { Parecer } from '../telas/Projeto/Parecer';
 import { Projeto } from '../telas/Projeto/Projeto';
+import { Proposta } from '../telas/Projeto/Proposta';
 import { Resumo } from '../telas/Projeto/Resumo';
 import { Sobre } from '../telas/Sobre/Sobre';
 import { AuthProvider } from './AuthProvider';
@@ -32,6 +33,7 @@ export function App() {
                 <Route path="/projetos/:id" element={<Projeto />}>
                   <Route index element={<Resumo />} />
                   <Route path="ficha" element={<Ficha />} />
+                  <Route path="proposta" element={<Proposta />} />
                   <Route path="parecer" element={<Parecer />} />
                   <Route path="historico" element={<Historico />} />
                 </Route>

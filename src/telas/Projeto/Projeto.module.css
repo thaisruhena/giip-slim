@@ -154,3 +154,36 @@
   justify-content: flex-end;
   gap: var(--e-3);
 }
+
+/* Decisão do CGIP */
+.cgip {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.opcoesCgip {
+  display: grid;
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.opcaoCgip {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  cursor: pointer;
+}
+
+.opcaoCgip input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--marca);
+}
+
+.campoCgip {
+  display: grid;
+  gap: var(--e-2);
+  max-width: 560px;
+}

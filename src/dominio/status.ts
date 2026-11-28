@@ -123,19 +123,37 @@ const COM_FLUXO_PROPRIO: ReadonlySet<Status> = new Set([
   'aguardando_cgip',
 ]);
 
-export function transicoesManuais(de: Status): Status[] {
-  if (de === 'analise_p1') return [];
-  return TRANSICOES[de].filter((para) => !COM_FLUXO_PROPRIO.has(para) && !(de === 'reformulacao' && para === 'estudos'));
+/**
+ * Botões genéricos da tela Resumo. Ficam de fora:
+ * - saídas do Portão 1, do Portão 2 e da revisão (decididas na aba Parecer);
+ * - a decisão do CGIP (painel próprio no Resumo);
+ * - na reformulação, volta-se à fase em que o projeto estava: Rascunho (Portão 1)
+ *   ou Em estudos (Portão 2, quando já há proposta enviada).
+ */
+export function transicoesManuais(de: Status, ctx: { temProposta: boolean } = { temProposta: false }): Status[] {
+  if (de === 'analise_p1' || de === 'analise_p2' || de === 'revisao_independente' || de === 'aguardando_cgip') return [];
+  return TRANSICOES[de].filter((para) => {
+    if (COM_FLUXO_PROPRIO.has(para)) return false;
+    if (de === 'reformulacao' && para === 'estudos') return ctx.temProposta;
+    if (de === 'reformulacao' && para === 'rascunho') return !ctx.temProposta;
+    return true;
+  });
 }
+
+/** Destinos da decisão do CGIP (a partir de Aguardando CGIP). */
+export const DECISOES_CGIP: Status[] = ['carteira', 'reformulacao', 'arquivado'];
 
 /** Rótulo do botão para cada destino. */
 export function rotuloAcaoStatus(de: Status, para: Status): string {
   if (para === 'arquivado') return 'Arquivar projeto';
   if (de === 'arquivado' && para === 'rascunho') return 'Reabrir projeto';
   if (de === 'reformulacao' && para === 'rascunho') return 'Voltar ao rascunho para reformular';
+  if (de === 'reformulacao' && para === 'estudos') return 'Voltar a Em estudos para reformular a proposta';
   if (para === 'reformulacao') return 'Enviar para reformulação';
   if (para === 'carteira') return 'Incluir na carteira priorizada';
   if (para === 'estudos') return 'Liberar para estudos (Portão 2)';
+  if (para === 'revisao_independente') return 'Enviar para revisão independente';
+  if (para === 'aguardando_cgip') return 'Enviar ao CGIP';
   if (para === 'loa') return 'Registrar entrada na LOA';
   return `Mudar para ${NOME_STATUS[para]}`;
 }

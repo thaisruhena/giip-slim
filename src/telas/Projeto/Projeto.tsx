@@ -15,6 +15,7 @@ import {
   type Projeto as ProjetoBanco,
   type Versao,
 } from '../../dados/projetos';
+import { listarAnexos, type Anexo } from '../../dados/anexos';
 import { formatarMoeda } from '../../dominio/formatos';
 import { corteProximo, NOME_PORTE } from '../../dominio/porte';
 import estilos from './Projeto.module.css';
@@ -25,6 +26,7 @@ export interface DadosProjeto {
   pareceres: Parecer[];
   condicoes: Condicao[];
   eventos: Evento[];
+  anexos: Anexo[];
 }
 
 export interface ContextoProjeto extends DadosProjeto {
@@ -32,25 +34,27 @@ export interface ContextoProjeto extends DadosProjeto {
 }
 
 async function carregarProjeto(id: string): Promise<DadosProjeto> {
-  const [projeto, versoes, pareceres, condicoes, eventos] = await Promise.all([
+  const [projeto, versoes, pareceres, condicoes, eventos, anexos] = await Promise.all([
     obterProjeto(id),
     listarVersoes(id),
     listarPareceres(id),
     listarCondicoes(id),
     listarEventos(id),
+    listarAnexos(id),
   ]);
-  return { projeto, versoes, pareceres, condicoes, eventos };
+  return { projeto, versoes, pareceres, condicoes, eventos, anexos };
 }
 
 export function useProjeto(): ContextoProjeto {
   return useOutletContext<ContextoProjeto>();
 }
 
-const abas = [
+const ABAS = [
   { para: '', rotulo: 'Resumo', fim: true },
   { para: 'ficha', rotulo: 'Ficha-perfil' },
+  { para: 'proposta', rotulo: 'Proposta madura' },
   { para: 'parecer', rotulo: 'Parecer' },
-  { para: 'historico', rotulo: 'Histórico' },
+  { para: 'historico', rotulo: 'Histórico e anexos' },
 ];
 
 /** Página do projeto: cabeçalho (nome, órgão, porte, status, semáforo) + abas. */
@@ -71,6 +75,10 @@ export function Projeto() {
 
   const { projeto } = dados;
   const pendentes = dados.condicoes.filter((c) => c.situacao !== 'cumprida').length;
+  // A proposta madura vale só para médios e grandes (ou aparece se já houver proposta enviada)
+  const mostraProposta =
+    projeto.porte === 'medio' || projeto.porte === 'grande' || dados.versoes.some((v) => v.fase === 'proposta');
+  const abas = ABAS.filter((a) => a.para !== 'proposta' || mostraProposta);
 
   return (
     <article className={estilos.tela} aria-labelledby="titulo-tela">

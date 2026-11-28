@@ -8,6 +8,7 @@ import { condicaoVencida } from '../../dominio/condicoes';
 import { formatarData, formatarMoeda, hojeISO } from '../../dominio/formatos';
 import { notaPonderadaParaOrdenar } from '../../dominio/notaPonderada';
 import { bloqueioDaTransicao, rotuloAcaoStatus, transicoesManuais, type Status } from '../../dominio/status';
+import { DecisaoCgip } from './DecisaoCgip';
 import { useProjeto } from './Projeto';
 import estilos from './Projeto.module.css';
 
@@ -19,10 +20,11 @@ export function Resumo() {
   const pendentes = condicoes.filter((c) => c.situacao !== 'cumprida');
   const vencidas = pendentes.filter((c) => condicaoVencida(c, hojeISO()));
   const ultimaVersao = versoes.find((v) => v.fase === 'perfil');
+  const ultimaProposta = versoes.find((v) => v.fase === 'proposta');
   const ultimoParecer = pareceres.find((p) => p.portao === 1 && p.versao_id === ultimaVersao?.id);
   const nota = notaPonderadaParaOrdenar(projeto.nota_ponderada_atual, projeto.semaforo_atual);
 
-  const acoes = transicoesManuais(projeto.status).map((para) => ({
+  const acoes = transicoesManuais(projeto.status, { temProposta: Boolean(ultimaProposta) }).map((para) => ({
     para,
     // O motivo é pedido no diálogo; aqui só se confere o resto das regras.
     bloqueio: bloqueioDaTransicao(projeto.status, para, {
@@ -48,6 +50,15 @@ export function Resumo() {
             </Aviso>
           )}
         </section>
+
+        {projeto.status === 'aguardando_cgip' && (
+          <section className={estilos.secao} aria-labelledby="decisao-cgip">
+            <h2 id="decisao-cgip" className="titulo-secao">
+              Decisão do CGIP
+            </h2>
+            <DecisaoCgip projetoId={projeto.id} aoRegistrar={recarregar} />
+          </section>
+        )}
 
         <section className={estilos.secao} aria-labelledby="condicoes-abertas">
           <h2 id="condicoes-abertas" className="titulo-secao">
@@ -105,6 +116,10 @@ export function Resumo() {
           <div>
             <dt className="rotulo">Ficha enviada</dt>
             <dd>{ultimaVersao ? `Versão ${ultimaVersao.numero} · ${formatarData(ultimaVersao.enviada_em)}` : 'Ainda não'}</dd>
+          </div>
+          <div>
+            <dt className="rotulo">Proposta enviada</dt>
+            <dd>{ultimaProposta ? `Versão ${ultimaProposta.numero} · ${formatarData(ultimaProposta.enviada_em)}` : '—'}</dd>
           </div>
           <div>
             <dt className="rotulo">Potencial de PPP</dt>
@@ -170,14 +185,34 @@ function ProximosPassos({ status, temParecer, temPendentes }: { status: Status; 
         </p>
       );
     case 'reformulacao':
-      return <p>O parecer foi vermelho. Volte ao rascunho para reformular a ficha e enviar uma nova versão.</p>;
+      return (
+        <p>
+          Em reformulação. Volte à fase em que o projeto estava (rascunho da ficha ou estudos da proposta) para enviar uma nova
+          versão.
+        </p>
+      );
     case 'estudos':
       return (
         <p>
-          Liberado para estudos. A proposta madura do Portão 2 chega na Etapa 2.
-          {temPendentes && ' As condições em aberto precisam ser cumpridas antes do envio ao Portão 2.'}
+          Liberado para estudos. Prepare a <Link to="proposta">proposta madura</Link> e envie para o Portão 2.
+          {temPendentes && ' As condições em aberto precisam ser cumpridas antes do envio.'}
         </p>
       );
+    case 'analise_p2':
+      return (
+        <p>
+          A proposta está em análise. Registre o <Link to="parecer">parecer do Portão 2</Link>.
+        </p>
+      );
+    case 'revisao_independente':
+      return (
+        <p>
+          Projeto grande em revisão independente: outro analista registra as notas sem ver as do analista, na aba{' '}
+          <Link to="parecer">Parecer</Link>.
+        </p>
+      );
+    case 'aguardando_cgip':
+      return <p>Parecer do Portão 2 concluído. Registre abaixo a decisão do CGIP.</p>;
     case 'carteira':
       return (
         <p>
@@ -189,7 +224,5 @@ function ProximosPassos({ status, temParecer, temPendentes }: { status: Status; 
       return <p>Projeto na LOA. Ao concluir a obra, arquive com o motivo.</p>;
     case 'arquivado':
       return <p>Projeto arquivado. Pode ser reaberto, com motivo.</p>;
-    default:
-      return <p>Etapa do Portão 2, disponível na Etapa 2 da construção do sistema.</p>;
   }
 }
