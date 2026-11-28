@@ -408,6 +408,13 @@ create policy anx_ler      on public.anexos for select to authenticated using (p
 create policy anx_criar    on public.anexos for insert to authenticated
   with check (public.eh_equipe() and enviado_por = public.email_atual());
 
+-- Permissões do papel "authenticated" (incluídas a partir de supabase/003_permissoes.sql).
+-- A RLS acima só filtra depois que o papel tem permissão na tabela; a proteção continua sendo a RLS.
+grant usage on schema public to authenticated;
+grant select, insert, update on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
+
 -- Nada para o papel anônimo
 revoke all on all tables in schema public from anon;
 
