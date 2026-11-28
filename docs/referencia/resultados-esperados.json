@@ -1,0 +1,224 @@
+{
+ "protasio": {
+  "alternativa_recomendada": "A1",
+  "alternativas": [
+   {
+    "alt": "A1",
+    "nome": "Readequação de salas",
+    "vpl_social": 1669054.52,
+    "tir_social": 0.205803,
+    "vac_social": 1600573.76,
+    "cae_social": 243939.77,
+    "bc": 2.0428,
+    "cae_por_beneficiario": 1933.08,
+    "vp_beneficios": 3269628.28,
+    "vp_residual_beneficios": 1623909.31,
+    "vpl_privado": -1624328.08,
+    "ranking": 1,
+    "fluxo_social_liquido": [
+     -848332.9,
+     -97619.89,
+     -97619.89,
+     -19883.22,
+     60819.29,
+     -148172.8,
+     231308.82,
+     321191.17,
+     414230.06,
+     510475.03,
+     4469135.96
+    ]
+   },
+   {
+    "alt": "A2",
+    "nome": "Bloco novo",
+    "vpl_social": 1121335.31,
+    "tir_social": 0.145517,
+    "vac_social": 2148292.98,
+    "cae_social": 327416.4,
+    "bc": 1.522,
+    "cae_por_beneficiario": 2594.58,
+    "vp_beneficios": 3269628.28,
+    "vp_residual_beneficios": 1623909.31,
+    "vpl_privado": -2090786.68,
+    "ranking": 3,
+    "fluxo_social_liquido": [
+     -1462237,
+     -119876,
+     -119876,
+     -42139.33,
+     38563.18,
+     -170428.91,
+     209052.71,
+     298935.06,
+     391973.95,
+     488218.92,
+     4926694.38
+    ]
+   },
+   {
+    "alt": "A3",
+    "nome": "Laboratórios móveis",
+    "vpl_social": 1501673.45,
+    "tir_social": 0.196338,
+    "vac_social": 1767954.83,
+    "cae_social": 269449.94,
+    "bc": 1.8494,
+    "cae_por_beneficiario": 2135.23,
+    "vp_beneficios": 3269628.28,
+    "vp_residual_beneficios": 1623909.31,
+    "vpl_privado": -1636570.86,
+    "ranking": 2,
+    "fluxo_social_liquido": [
+     -772998,
+     -112212,
+     -112212,
+     -34475.33,
+     -251075.82,
+     129942.09,
+     216716.71,
+     306599.06,
+     59377.95,
+     495882.92,
+     4567714.38
+    ]
+   }
+  ],
+  "semaforo_alertas": {
+   "cr": 1,
+   "at": 3,
+   "ju": 0,
+   "s": "VERMELHO"
+  },
+  "alertas_nao_ok": [
+   {
+    "n": 7,
+    "teste": "Todos os custos com fator de conversão do catálogo",
+    "resultado": "ATENÇÃO"
+   },
+   {
+    "n": 10,
+    "teste": "Resultado não depende do valor residual dos benefícios",
+    "resultado": "CRÍTICO"
+   },
+   {
+    "n": 13,
+    "teste": "Nenhum benefício passa de 60% do total",
+    "resultado": "ATENÇÃO"
+   },
+   {
+    "n": 15,
+    "teste": "Análise de risco de desastres preenchida",
+    "resultado": "ATENÇÃO"
+   },
+   {
+    "n": 17,
+    "teste": "Emissões de GEE estimadas",
+    "resultado": "INFO"
+   },
+   {
+    "n": 18,
+    "teste": "Matriz social × privado",
+    "resultado": "INFO"
+   }
+  ]
+ },
+ "rodovia": {
+  "alternativa_recomendada": "A2",
+  "alternativas": [
+   {
+    "alt": "A1",
+    "nome": "Pavimento em CBUQ",
+    "vpl_social": 8494412.87,
+    "tir_social": 0.126134,
+    "vac_social": 24998094.71,
+    "cae_social": 2641573.03,
+    "bc": 1.3471,
+    "cae_por_beneficiario": 7547.35,
+    "vp_beneficios": 33674230.36,
+    "vp_residual_beneficios": 0,
+    "vpl_privado": -25974199.28,
+    "ranking": 2,
+    "fluxo_social_liquido": [
+     -23669076,
+     2841440.6,
+     2924065.58,
+     3011695.3,
+     3099352.14,
+     3189638.68,
+     3282633.81,
+     3378418.8,
+     3477077.34,
+     3578695.64,
+     3683362.48,
+     -186230.66,
+     3902210.39,
+     4016582.68,
+     4134386.14,
+     4255723.7,
+     4380701.38,
+     4509428.4,
+     4642017.23,
+     4778583.72,
+     7760247.21
+    ]
+   },
+   {
+    "alt": "A2",
+    "nome": "Tratamento superficial duplo",
+    "vpl_social": 11221575.33,
+    "tir_social": 0.158303,
+    "vac_social": 20522195.57,
+    "cae_social": 2168600.4,
+    "bc": 1.551,
+    "cae_por_beneficiario": 6196,
+    "vp_beneficios": 31830805.12,
+    "vp_residual_beneficios": 0,
+    "vpl_privado": -20715921.59,
+    "ranking": 1,
+    "fluxo_social_liquido": [
+     -16981143,
+     2637614.42,
+     2715536.01,
+     2798110.76,
+     2880777.78,
+     2965924.81,
+     3053626.25,
+     -265241.27,
+     3237001.19,
+     3332834.93,
+     3431543.67,
+     3533213.68,
+     3637933.79,
+     3745795.5,
+     447693.07,
+     3971323.56,
+     4089186.96,
+     4210586.27,
+     4335627.55,
+     4464420.08,
+     6017576.38
+    ]
+   }
+  ],
+  "semaforo_alertas": {
+   "cr": 0,
+   "at": 0,
+   "ju": 0,
+   "s": "VERDE"
+  },
+  "alertas_nao_ok": [
+   {
+    "n": 14,
+    "teste": "Atribuição ao projeto (α) explícita",
+    "resultado": "INFO"
+   },
+   {
+    "n": 18,
+    "teste": "Matriz social × privado",
+    "resultado": "INFO"
+   }
+  ]
+ },
+ "_tolerancia": "Diferença máxima aceita: R$ 1 nos valores e 0,0001 na TIR"
+}

@@ -1,0 +1,1033 @@
+{
+ "categorias_fc": [
+  [
+   "Edificações (obra civil, reforma)",
+   0.962
+  ],
+  [
+   "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+   0.947
+  ],
+  [
+   "Serviços especializados para construção (projeto, supervisão)",
+   0.989
+  ],
+  [
+   "Equipamentos de informática – nacional",
+   0.999
+  ],
+  [
+   "Equipamentos de informática – importado",
+   0.84
+  ],
+  [
+   "Máquinas e equipamentos mecânicos – nacional",
+   1.056
+  ],
+  [
+   "Máquinas e equipamentos mecânicos – importado",
+   0.913
+  ],
+  [
+   "Máquinas, aparelhos e materiais elétricos",
+   0.878
+  ],
+  [
+   "Móveis",
+   0.895
+  ],
+  [
+   "Outros bens e serviços (fator de conversão padrão)",
+   0.935
+  ],
+  [
+   "Energia elétrica",
+   0.84
+  ],
+  [
+   "Telecomunicações e internet",
+   0.879
+  ],
+  [
+   "Software e serviços de informação",
+   0.971
+  ],
+  [
+   "Manutenção de máquinas e equipamentos",
+   0.965
+  ],
+  [
+   "Manutenção de computadores",
+   0.959
+  ],
+  [
+   "Óleo diesel",
+   0.941
+  ],
+  [
+   "Gasolina",
+   0.782
+  ],
+  [
+   "Mão de obra de maior qualificação – Sul",
+   0.78836
+  ],
+  [
+   "Mão de obra de menor qualificação – Sul",
+   0.76235
+  ],
+  [
+   "Terreno (sempre entra, sem correção)",
+   1.0
+  ],
+  [
+   "Já a preço social (FC = 1)",
+   1.0
+  ],
+  [
+   "Receita (só na avaliação privada)",
+   0.0
+  ]
+ ],
+ "protasio": {
+  "titulo_caso": "Exemplo de referência – Colégio Estadual Protásio Alves (Grupo 2, curso ILPES/CEPAL 2026)",
+  "aviso": "Caso real do trabalho do Grupo 2. A planilha reproduz o VPL social de R$ 1.669.054 e a TIR de 20,6% da A1. A análise de risco e as emissões não foram feitas no trabalho original (por isso aparecem alertas).",
+  "param_proj": {
+   "ano_base": 2026,
+   "horizonte": 10,
+   "enfoque": "Custo-benefício",
+   "taxa_priv": 0.12
+  },
+  "proj": {
+   "nome": "Reforma e modernização dos espaços de educação profissional do Colégio Estadual Protásio Alves",
+   "orgao": "Secretaria da Educação – SUEPRO",
+   "setor": "Educação profissional",
+   "regiao": "Porto Alegre",
+   "origem": "Necessidade",
+   "etapa": "Perfil",
+   "analista": null,
+   "data": "Novembro de 2026",
+   "versao": "1.0 – caso de referência",
+   "problema": "Formação prática insuficiente e inadequada dos alunos dos cursos técnicos subsequentes (Administração, Informática, Contabilidade, Informática para Internet)",
+   "efeitos": [
+    "Menor empregabilidade e renda dos egressos",
+    "Formação pouco alinhada à demanda do mercado local",
+    "Alunos com deficiência excluídos das aulas práticas"
+   ],
+   "causas": [
+    "Postos de laboratório insuficientes no turno da noite",
+    "Equipamentos desatualizados e conectividade fraca",
+    "Nenhum espaço acessível (NBR 9050)"
+   ],
+   "proposito": "Formação prática adequada para todos os alunos do técnico subsequente",
+   "meios": [
+    "Postos de laboratório suficientes à noite",
+    "Equipamentos atualizados e banda larga",
+    "Espaços acessíveis"
+   ],
+   "fins": [
+    "Mais emprego formal e renda dos egressos",
+    "Formação alinhada ao mercado",
+    "Inclusão dos alunos com deficiência"
+   ],
+   "acoes": [
+    "Readequar salas, construir bloco ou usar laboratórios móveis",
+    "Estações de trabalho, rede estruturada e link de 500 Mbps",
+    "Plataforma, sanitário e rampas acessíveis"
+   ],
+   "area_estudo": "Porto Alegre: 14 escolas estaduais com curso técnico",
+   "area_influencia": "Colégio Estadual Protásio Alves – alunos dos cursos técnicos subsequentes",
+   "alinhamento": "PNEPT; PROPAG – Plano de Aplicação RS 2027 (Objetivo 2, modernização de laboratórios); ODS 4",
+   "financiamento": "PROPAG / Tesouro do Estado"
+  },
+  "pop": {
+   "unidade": "Alunos do técnico (2025)",
+   "ref": 257,
+   "afetada": 178,
+   "objetivo": 178
+  },
+  "diag": {
+   "unidade": "Postos de laboratório simultâneos (noite)",
+   "usuarios_base": 257,
+   "ano_usuarios": 2025,
+   "cresc": 0.0157,
+   "coef": 0.3786,
+   "oferta_atual": 30,
+   "oferta_otim": 60,
+   "capacidade": 60,
+   "fonte_usuarios": "Censo Escolar 2025",
+   "fonte_cresc": "Matrícula EPT do RS 2015–2024",
+   "fonte_coef": "0,739 noturno × 0,512 tempo em laboratório (Tarefa 1)",
+   "desc_otim": "Laboratório atual (30) + sala multiuso com notebooks (30)"
+  },
+  "otimizacao": "Juntar turmas de cerca de 12 alunos nas aulas práticas e usar à noite os notebooks ociosos do ensino médio numa sala multiuso: a oferta passa de 30 para 60 postos quase sem investimento.",
+  "alts": [
+   {
+    "nome": "Readequação de salas",
+    "desc": "Transforma 3 salas existentes em 2 laboratórios fixos (150 m² de reforma)",
+    "tamanho": "60 postos",
+    "local": "Prédio atual do Colégio",
+    "tecnologia": "Laboratórios fixos, 62 estações",
+    "vida": 10,
+    "prazo": "6 meses",
+    "benef": "edu",
+    "viavel": "Sim"
+   },
+   {
+    "nome": "Bloco novo",
+    "desc": "Constrói um bloco de 187,5 m² com 2 laboratórios",
+    "tamanho": "60 postos",
+    "local": "Terreno da escola",
+    "tecnologia": "Obra nova + laboratórios fixos",
+    "vida": 10,
+    "prazo": "12 meses",
+    "benef": "edu",
+    "viavel": "Sim"
+   },
+   {
+    "nome": "Laboratórios móveis",
+    "desc": "Notebooks em carros de carga, wi-fi de alta capacidade e 2 salas adaptadas",
+    "tamanho": "60 postos",
+    "local": "Salas multiuso",
+    "tecnologia": "Notebooks e carros de carga",
+    "vida": 10,
+    "prazo": "3 meses",
+    "benef": "edu",
+    "viavel": "Sim"
+   }
+  ],
+  "custos": [
+   {
+    "alt": "A1",
+    "item": "Acessibilidade (componente comum)",
+    "tipo": "Investimento",
+    "cat": "Edificações (obra civil, reforma)",
+    "valor": 228654,
+    "ini": 2026,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Rede estruturada (componente comum)",
+    "tipo": "Investimento",
+    "cat": "Edificações (obra civil, reforma)",
+    "valor": 76218,
+    "ini": 2026,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Readequação de 3 salas em 2 laboratórios",
+    "tipo": "Investimento",
+    "cat": "Edificações (obra civil, reforma)",
+    "valor": 134346,
+    "ini": 2026,
+    "fonte": "150 m² × R$ 671,49 + BDI 27,03% + projeto"
+   },
+   {
+    "alt": "A1",
+    "item": "Equipamentos de TI (62 estações + racks)",
+    "tipo": "Investimento",
+    "cat": "Equipamentos de informática – nacional",
+    "valor": 293000,
+    "ini": 2026,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Mobiliário, climatização e projetores",
+    "tipo": "Investimento",
+    "cat": "Outros bens e serviços (fator de conversão padrão)",
+    "valor": 142351,
+    "ini": 2026,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Reposição dos equipamentos de TI",
+    "tipo": "Reposição",
+    "cat": "Equipamentos de informática – nacional",
+    "valor": 293000,
+    "ini": 2031,
+    "fonte": "Vida útil de 5 anos"
+   },
+   {
+    "alt": "A1",
+    "item": "Técnico de laboratório noturno",
+    "tipo": "Operação e manutenção",
+    "cat": "Mão de obra de maior qualificação – Sul",
+    "valor": 54000,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Link de internet 500 Mbps",
+    "tipo": "Operação e manutenção",
+    "cat": "Telecomunicações e internet",
+    "valor": 24000,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Licenças de software",
+    "tipo": "Operação e manutenção",
+    "cat": "Software e serviços de informação",
+    "valor": 6000,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Energia elétrica",
+    "tipo": "Operação e manutenção",
+    "cat": "Energia elétrica",
+    "valor": 8573,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Manutenção de obras (1% ao ano)",
+    "tipo": "Operação e manutenção",
+    "cat": "Edificações (obra civil, reforma)",
+    "valor": 4392,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Manutenção de equipamentos (4% ao ano)",
+    "tipo": "Operação e manutenção",
+    "cat": "Manutenção de computadores",
+    "valor": 17414,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Valor residual da acessibilidade",
+    "tipo": "Valor residual",
+    "cat": "Edificações (obra civil, reforma)",
+    "valor": 114327,
+    "ini": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A1",
+    "item": "Valor residual da readequação",
+    "tipo": "Valor residual",
+    "cat": "Edificações (obra civil, reforma)",
+    "valor": 80608,
+    "ini": 2036,
+    "fonte": "Tarefa 2 do Grupo 2 (orçamento da obra do Estado, Contrato 49/2025)"
+   },
+   {
+    "alt": "A2",
+    "item": "Investimento total (agregado)",
+    "tipo": "Investimento",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 1462237,
+    "ini": 2026,
+    "fonte": "Tarefa 3, Quadro 7 (a preço social)"
+   },
+   {
+    "alt": "A2",
+    "item": "Reposição dos equipamentos de TI",
+    "tipo": "Reposição",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 292707,
+    "ini": 2031,
+    "fonte": "Tarefa 3, Quadro 7"
+   },
+   {
+    "alt": "A2",
+    "item": "Operação anual (agregada)",
+    "tipo": "Operação e manutenção",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 119876,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 3, Quadro 7"
+   },
+   {
+    "alt": "A2",
+    "item": "Valor residual (agregado)",
+    "tipo": "Valor residual",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 667342,
+    "ini": 2036,
+    "fonte": "Tarefa 3, Quadro 7"
+   },
+   {
+    "alt": "A3",
+    "item": "Investimento total (agregado)",
+    "tipo": "Investimento",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 772998,
+    "ini": 2026,
+    "fonte": "Tarefa 3, Quadro 8 (a preço social)"
+   },
+   {
+    "alt": "A3",
+    "item": "Reposição dos notebooks (1ª)",
+    "tipo": "Reposição",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 297303,
+    "ini": 2030,
+    "fonte": "Tarefa 3, Quadro 8"
+   },
+   {
+    "alt": "A3",
+    "item": "Reposição dos notebooks (2ª)",
+    "tipo": "Reposição",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 340260,
+    "ini": 2034,
+    "fonte": "Tarefa 3, Quadro 8"
+   },
+   {
+    "alt": "A3",
+    "item": "Operação anual (agregada)",
+    "tipo": "Operação e manutenção",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 112212,
+    "ini": 2027,
+    "fim": 2036,
+    "fonte": "Tarefa 3, Quadro 8"
+   },
+   {
+    "alt": "A3",
+    "item": "Valor residual (agregado)",
+    "tipo": "Valor residual",
+    "cat": "Já a preço social (FC = 1)",
+    "valor": 300698,
+    "ini": 2036,
+    "fonte": "Tarefa 3, Quadro 8"
+   }
+  ],
+  "beneficios": [
+   {
+    "alt": "Todas",
+    "nome": "Mais emprego formal (probabilidade de ter emprego)",
+    "classe": "Direto",
+    "unidade": "Egresso-ano no mercado",
+    "unit": "edu",
+    "alfa": "edu",
+    "ajuste": "edu",
+    "qual": "Alta",
+    "fonte": "SPGG-RS e SEDUC/SUEPRO (2026), pesquisa de acompanhamento dos egressos da EP da rede estadual (RAIS 2013–2022), técnico subsequente/concomitante; FCMO Sul (Catálogo 2022)",
+    "qtyvr": "edu",
+    "src": "edu_b1"
+   },
+   {
+    "alt": "Todas",
+    "nome": "Maior renda de quem tem emprego (produtividade)",
+    "classe": "Direto",
+    "unidade": "Egresso-ano no mercado",
+    "unit": "edu",
+    "alfa": "edu",
+    "ajuste": 1,
+    "qual": "Média",
+    "fonte": "SPGG-RS e SEDUC/SUEPRO (2026), pesquisa de acompanhamento dos egressos da EP da rede estadual (RAIS 2013–2022), técnico subsequente/concomitante; prêmio coerente com Almeida et al. (Banco Mundial, 2015)",
+    "qtyvr": "edu",
+    "src": "edu_b2"
+   }
+  ],
+  "edu": {
+   "mat0": 257,
+   "ano_mat": 2025,
+   "g": 0.0157,
+   "coef": 0.3786,
+   "sem": 60,
+   "com": 120,
+   "ini": 2027,
+   "concl": 0.55,
+   "dur": 2,
+   "conc1": 2028,
+   "dben": 10,
+   "p0": 0.614,
+   "e1": 0.746,
+   "e2": 0.762,
+   "e3": 0.752,
+   "e4": 0.749,
+   "e5": 0.75,
+   "w0": 1.7,
+   "r1": 1.8,
+   "r2": 1.9,
+   "r3": 1.9,
+   "r4": 2.0,
+   "r5": 2.1,
+   "sal_ano": 13.33,
+   "alfa": 0.5,
+   "fonte_mat0": "Censo Escolar 2025",
+   "fonte_g": "Matrícula EPT do RS 2015–2024",
+   "fonte_coef": "Tarefa 1",
+   "fonte_concl": "Fagundes et al. (Itaú Educação e Trabalho, 2026)",
+   "fonte_dben": "Hanushek et al. (2017): vantagem do técnico cai com a idade",
+   "fonte_p0": "SPGG-RS e SEDUC/SUEPRO (2026), pesquisa de acompanhamento dos egressos da EP da rede estadual (RAIS 2013–2022), técnico subsequente/concomitante",
+   "fonte_w0": "SPGG-RS e SEDUC/SUEPRO (2026), pesquisa de acompanhamento dos egressos da EP da rede estadual (RAIS 2013–2022), técnico subsequente/concomitante",
+   "fonte_sal_ano": "13º salário e 1/3 de férias",
+   "fonte_alfa": "Suposto do grupo: metade do efeito vem da prática (capital humano), metade do diploma (sinalização) e da experiência"
+  },
+  "riscos": {},
+  "emissoes": {},
+  "expost": [
+   [
+    "Postos de laboratório adequados no turno da noite",
+    "Produto",
+    "postos",
+    60,
+    2026,
+    120,
+    2027,
+    "Escola / SUEPRO",
+    "Anual",
+    "SUEPRO"
+   ],
+   [
+    "Alunos com prática adequada",
+    "Resultado",
+    "alunos",
+    158,
+    2026,
+    265,
+    2027,
+    "Censo Escolar",
+    "Anual",
+    "SUEPRO"
+   ],
+   [
+    "Alunos com deficiência com espaço acessível",
+    "Resultado",
+    "alunos",
+    0,
+    2026,
+    11,
+    2027,
+    "Censo Escolar",
+    "Anual",
+    "SUEPRO"
+   ],
+   [
+    "Taxa de conclusão do técnico subsequente",
+    "Resultado",
+    "%",
+    0.55,
+    2026,
+    0.55,
+    2030,
+    "SUEPRO",
+    "Anual",
+    "SUEPRO"
+   ],
+   [
+    "Egressos com emprego formal (média dos anos 1–5)",
+    "Impacto",
+    "%",
+    0.614,
+    2026,
+    0.752,
+    2034,
+    "RAIS × cadastro de egressos (SPGG/DIAP)",
+    "Anual",
+    "SPGG/DIAP"
+   ],
+   [
+    "Remuneração média dos egressos (salários mínimos)",
+    "Impacto",
+    "SM",
+    1.7,
+    2026,
+    1.94,
+    2034,
+    "RAIS × cadastro de egressos (SPGG/DIAP)",
+    "Anual",
+    "SPGG/DIAP"
+   ]
+  ],
+  "justificativas": {
+   "6": "A2 e A3 lançadas de forma agregada, já a preço social: o trabalho original não detalha os itens dessas alternativas."
+  },
+  "mc_proprio": [
+   4,
+   3,
+   4
+  ],
+  "orcamento": 30000000
+ },
+ "rodovia": {
+  "titulo_caso": "Caso-teste FICTÍCIO – pavimentação de acesso municipal de 12 km (biblioteca de rodovias)",
+  "aviso": "Dados FICTÍCIOS e valores de referência ilustrativos (tráfego, custos operacionais, acidentes, custos de obra). Serve só para testar a biblioteca de rodovias; antes de uso real, calibrar com HDM-4, contagens do DAER e custos de referência.",
+  "param_proj": {
+   "ano_base": 2027,
+   "horizonte": 20,
+   "enfoque": "Custo-benefício",
+   "taxa_priv": 0.12
+  },
+  "proj": {
+   "nome": "Pavimentação de acesso municipal – trecho de 12 km (caso-teste fictício)",
+   "orgao": "DAER (simulação)",
+   "setor": "Transporte rodoviário",
+   "regiao": "Região funcional ilustrativa",
+   "origem": "Necessidade",
+   "etapa": "Perfil",
+   "data": "Novembro de 2026",
+   "versao": "0.1 – teste",
+   "problema": "Alto custo, longo tempo de viagem e insegurança no acesso ao município pela estrada de terra",
+   "efeitos": [
+    "Maior custo de transporte da produção local",
+    "Isolamento em dias de chuva",
+    "Acidentes e poeira"
+   ],
+   "causas": [
+    "Leito natural sem pavimento",
+    "Drenagem precária e erosão",
+    "Sinalização insuficiente"
+   ],
+   "proposito": "Acesso rápido, barato e seguro ao município em qualquer clima",
+   "meios": [
+    "Via pavimentada",
+    "Drenagem adequada e taludes estáveis",
+    "Sinalização completa"
+   ],
+   "fins": [
+    "Menor custo de transporte",
+    "Acesso garantido o ano todo",
+    "Menos acidentes"
+   ],
+   "acoes": [
+    "Pavimentar em CBUQ ou tratamento superficial",
+    "Drenagem reforçada e contenção de taludes",
+    "Sinalização horizontal e vertical"
+   ],
+   "area_estudo": "Município e vizinhos ligados pelo acesso",
+   "area_influencia": "Usuários do trecho de 12 km",
+   "alinhamento": "Programa estadual de acessos municipais (ilustrativo); ODS 9",
+   "financiamento": "Tesouro do Estado (ilustrativo)"
+  },
+  "pop": {
+   "unidade": "Veículos/dia (TMDA)",
+   "ref": 350,
+   "afetada": 350,
+   "objetivo": 350
+  },
+  "diag": {
+   "unidade": "Veículos/dia em via com padrão adequado",
+   "usuarios_base": 350,
+   "ano_usuarios": 2026,
+   "cresc": 0.03,
+   "coef": 1,
+   "oferta_atual": 0,
+   "oferta_otim": 0,
+   "capacidade": 700,
+   "fonte_usuarios": "Contagem fictícia",
+   "fonte_cresc": "Suposto ilustrativo",
+   "desc_otim": "A estrada de terra, mesmo com conservação reforçada, não atinge o padrão de via pavimentada"
+  },
+  "otimizacao": "Patrolamento e cascalhamento periódicos e limpeza da drenagem superficial (conservação reforçada da estrada de terra).",
+  "alts": [
+   {
+    "nome": "Pavimento em CBUQ",
+    "desc": "Concreto betuminoso usinado a quente, drenagem reforçada e sinalização",
+    "tamanho": "12 km, pista simples",
+    "local": "Traçado atual",
+    "tecnologia": "CBUQ",
+    "vida": 20,
+    "prazo": "12 meses",
+    "benef": 350,
+    "viavel": "Sim"
+   },
+   {
+    "nome": "Tratamento superficial duplo",
+    "desc": "Revestimento mais barato, com recapeamento a cada 7 anos",
+    "tamanho": "12 km, pista simples",
+    "local": "Traçado atual",
+    "tecnologia": "Tratamento superficial duplo",
+    "vida": 20,
+    "prazo": "8 meses",
+    "benef": 350,
+    "viavel": "Sim"
+   }
+  ],
+  "custos": [
+   {
+    "alt": "A1",
+    "item": "Pavimentação em CBUQ (12 km × R$ 1,9 milhão)",
+    "tipo": "Investimento",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 22800000,
+    "ini": 2027,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A1",
+    "item": "Drenagem reforçada e contenção de taludes (medida de risco)",
+    "tipo": "Investimento",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 600000,
+    "ini": 2027,
+    "fonte": "Ver M6"
+   },
+   {
+    "alt": "A1",
+    "item": "Projeto executivo e supervisão (5%)",
+    "tipo": "Investimento",
+    "cat": "Serviços especializados para construção (projeto, supervisão)",
+    "valor": 1140000,
+    "ini": 2027,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A1",
+    "item": "Conservação rotineira (R$ 6 mil/km/ano)",
+    "tipo": "Operação e manutenção",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 72000,
+    "ini": 2028,
+    "fim": 2047,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A1",
+    "item": "Restauração do pavimento",
+    "tipo": "Reposição",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 4200000,
+    "ini": 2038,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A1",
+    "item": "Valor residual (terraplenagem, drenagem)",
+    "tipo": "Valor residual",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 3000000,
+    "ini": 2047,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A2",
+    "item": "Tratamento superficial duplo (12 km × R$ 1,35 milhão)",
+    "tipo": "Investimento",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 16200000,
+    "ini": 2027,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A2",
+    "item": "Drenagem reforçada e contenção de taludes (medida de risco)",
+    "tipo": "Investimento",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 600000,
+    "ini": 2027,
+    "fonte": "Ver M6"
+   },
+   {
+    "alt": "A2",
+    "item": "Projeto executivo e supervisão (5%)",
+    "tipo": "Investimento",
+    "cat": "Serviços especializados para construção (projeto, supervisão)",
+    "valor": 810000,
+    "ini": 2027,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A2",
+    "item": "Conservação rotineira (R$ 10 mil/km/ano)",
+    "tipo": "Operação e manutenção",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 120000,
+    "ini": 2028,
+    "fim": 2047,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A2",
+    "item": "Recapeamento (1º)",
+    "tipo": "Reposição",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 3600000,
+    "ini": 2034,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A2",
+    "item": "Recapeamento (2º)",
+    "tipo": "Reposição",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 3600000,
+    "ini": 2041,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   },
+   {
+    "alt": "A2",
+    "item": "Valor residual (terraplenagem, drenagem)",
+    "tipo": "Valor residual",
+    "cat": "Obras de infraestrutura (rodovias, drenagem, saneamento)",
+    "valor": 1500000,
+    "ini": 2047,
+    "fonte": "Valor ilustrativo – usar custos de referência (DNIT/DAER)"
+   }
+  ],
+  "beneficios": [
+   {
+    "alt": "Todas",
+    "nome": "Economia de custo operacional dos veículos",
+    "classe": "Direto",
+    "unidade": "R$/ano (preço de mercado)",
+    "unit": 1,
+    "alfa": 1,
+    "ajuste": "FCP",
+    "qual": "Média",
+    "fonte": "Custos operacionais ilustrativos – calibrar com HDM-4 (DNIT/DAER)",
+    "src": "rod_4"
+   },
+   {
+    "alt": "A1",
+    "nome": "Economia de tempo de viagem – CBUQ",
+    "classe": "Direto",
+    "unidade": "R$/ano",
+    "unit": 1,
+    "alfa": 1,
+    "ajuste": 1,
+    "qual": "Média",
+    "fonte": "Valor do tempo: Caderno de Parâmetros EPL/Ipea (R$ 259,93/dia ÷ 8 h); ocupação EPL",
+    "src": "rod_6"
+   },
+   {
+    "alt": "A2",
+    "nome": "Economia de tempo de viagem – tratamento superficial",
+    "classe": "Direto",
+    "unidade": "R$/ano",
+    "unit": 1,
+    "alfa": 1,
+    "ajuste": 1,
+    "qual": "Média",
+    "fonte": "Valor do tempo: Caderno de Parâmetros EPL/Ipea; ocupação EPL",
+    "src": "rod_7"
+   },
+   {
+    "alt": "Todas",
+    "nome": "Tráfego gerado (regra da metade)",
+    "classe": "Direto",
+    "unidade": "R$/ano (preço de mercado)",
+    "unit": 1,
+    "alfa": 1,
+    "ajuste": "FCP",
+    "qual": "Baixa",
+    "fonte": "Suposto ilustrativo de 10% de tráfego gerado",
+    "src": "rod_10"
+   },
+   {
+    "alt": "Todas",
+    "nome": "Redução de acidentes",
+    "classe": "Direto",
+    "unidade": "R$/ano",
+    "unit": 1,
+    "alfa": 1,
+    "ajuste": 1,
+    "qual": "Baixa",
+    "fonte": "Taxas ilustrativas; custos por vítima: Ipea (morte R$ 3,58 mi; ferido R$ 268 mil)",
+    "src": "rod_11"
+   },
+   {
+    "alt": "Todas",
+    "nome": "Conservação evitada da estrada de terra",
+    "classe": "Direto",
+    "unidade": "R$/ano (preço de mercado)",
+    "unit": 1,
+    "alfa": 1,
+    "ajuste": 0.947,
+    "qual": "Média",
+    "fonte": "Valor ilustrativo; FC obras de infraestrutura",
+    "src": "rod_12"
+   }
+  ],
+  "rod": {
+   "ext": 12,
+   "ano_cont": 2026,
+   "ini": 2028,
+   "g": 0.03,
+   "ind": 0.1,
+   "v0": 40,
+   "vt": 32.49,
+   "ac0": 1.2,
+   "ac1": 0.8,
+   "cac": 250000,
+   "cons0": 12000,
+   "tmda": [
+    250,
+    10,
+    90
+   ],
+   "voc0": [
+    1.1,
+    4.8,
+    5.6
+   ],
+   "voc1": [
+    0.8,
+    3.4,
+    4.0
+   ],
+   "oc": [
+    2.3,
+    28,
+    1
+   ],
+   "v1": [
+    70,
+    65,
+    null,
+    null
+   ],
+   "fonte_vt": "Caderno de Parâmetros EPL (2022): R$ 259,93/dia para veículos próprios ÷ 8 h (conversão a confirmar)",
+   "fonte_oc": "Caderno de Parâmetros EPL (2022)",
+   "fonte_cac": "Ilustrativo; ver custos de acidentes Ipea/DNIT",
+   "fonte_voc0": "Ilustrativo – calibrar com HDM-4",
+   "fonte_tmda": "Contagem fictícia"
+  },
+  "riscos": {
+   "Inundação / cheia": {
+    "E": 3,
+    "V": 3,
+    "R": 0.5,
+    "medida": "Bueiros dimensionados para cheia de 50 anos",
+    "custo": null,
+    "incl": "Sim"
+   },
+   "Deslizamento / erosão": {
+    "E": 4,
+    "V": 3,
+    "R": 0.4,
+    "medida": "Drenagem reforçada e contenção de taludes",
+    "custo": 600000,
+    "incl": "Sim"
+   },
+   "Estiagem": {
+    "E": 2,
+    "V": 1,
+    "R": 0.5
+   },
+   "Vendaval / granizo": {
+    "E": 2,
+    "V": 2,
+    "R": 0.5
+   }
+  },
+  "emissoes": {
+   "A1": {
+    "0": 2400,
+    "1": -120,
+    "2": -120,
+    "3": -120,
+    "4": -120,
+    "5": -120,
+    "6": -120,
+    "7": -120,
+    "8": -120,
+    "9": -120,
+    "10": -120,
+    "11": -120,
+    "12": -120,
+    "13": -120,
+    "14": -120,
+    "15": -120,
+    "16": -120,
+    "17": -120,
+    "18": -120,
+    "19": -120,
+    "20": -120
+   },
+   "A2": {
+    "0": 1700,
+    "1": -110,
+    "2": -110,
+    "3": -110,
+    "4": -110,
+    "5": -110,
+    "6": -110,
+    "7": -110,
+    "8": -110,
+    "9": -110,
+    "10": -110,
+    "11": -110,
+    "12": -110,
+    "13": -110,
+    "14": -110,
+    "15": -110,
+    "16": -110,
+    "17": -110,
+    "18": -110,
+    "19": -110,
+    "20": -110
+   }
+  },
+  "expost": [
+   [
+    "Tráfego médio diário no trecho",
+    "Resultado",
+    "veículos/dia",
+    350,
+    2026,
+    450,
+    2032,
+    "Contagem DAER",
+    "Bienal",
+    "DAER"
+   ],
+   [
+    "Velocidade média de percurso",
+    "Resultado",
+    "km/h",
+    40,
+    2026,
+    70,
+    2029,
+    "Pesquisa de campo",
+    "Bienal",
+    "DAER"
+   ],
+   [
+    "Taxa de acidentes",
+    "Impacto",
+    "por milhão de veíc.-km",
+    1.2,
+    2026,
+    0.8,
+    2032,
+    "Registros de acidentes (BM/PRE)",
+    "Anual",
+    "DAER"
+   ],
+   [
+    "Irregularidade do pavimento (IRI)",
+    "Produto",
+    "m/km",
+    null,
+    null,
+    2.5,
+    2029,
+    "Levantamento DAER",
+    "Anual",
+    "DAER"
+   ]
+  ],
+  "justificativas": {},
+  "mc_proprio": [
+   3,
+   4,
+   4
+  ],
+  "orcamento": 30000000
+ }
+}
