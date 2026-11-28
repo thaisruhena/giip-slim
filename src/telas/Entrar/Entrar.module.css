@@ -1,0 +1,58 @@
+.tela {
+  display: grid;
+  gap: var(--e-6);
+  max-width: 440px;
+}
+
+.descricao {
+  color: var(--tinta-2);
+}
+
+.cartao {
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-6);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: var(--sombra);
+}
+
+.campo {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.entrada {
+  min-height: 40px;
+  padding: 0 var(--e-3);
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  color: var(--tinta);
+  font: inherit;
+}
+
+.entrada::placeholder {
+  color: var(--tinta-3);
+}
+
+.mensagem {
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--raio);
+  font-size: var(--t-s);
+}
+
+.erro {
+  background: var(--vermelho-fundo);
+  color: var(--vermelho);
+}
+
+.sucesso {
+  background: var(--verde-fundo);
+  color: var(--verde);
+}
+
+.rodape {
+  font-size: var(--t-s);
+}

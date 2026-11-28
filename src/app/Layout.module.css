@@ -1,0 +1,120 @@
+.moldura {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Barra lateral estreita */
+.lateral {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-8);
+  height: 100vh;
+  padding: var(--e-6) var(--e-4);
+  border-right: 1px solid var(--linha);
+  background: var(--cartao);
+}
+
+.marca {
+  display: grid;
+  gap: var(--e-1);
+  padding: 0 var(--e-3);
+}
+
+.nome {
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-xl);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--tinta);
+}
+
+.subtitulo {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+
+.menu {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.link {
+  display: block;
+  padding: var(--e-2) var(--e-3);
+  border-radius: var(--raio);
+  color: var(--tinta-2);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--tinta);
+  background: var(--papel);
+}
+
+.ativo,
+.ativo:hover {
+  color: var(--marca);
+  background: var(--marca-suave);
+}
+
+.base {
+  display: grid;
+  gap: var(--e-3);
+  margin-top: auto;
+}
+
+.usuario {
+  display: grid;
+  gap: var(--e-1);
+  padding: var(--e-3) var(--e-3) 0;
+  border-top: 1px solid var(--linha);
+}
+
+.email {
+  overflow: hidden;
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sair {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--marca);
+  font: inherit;
+  font-size: var(--t-s);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Conteúdo + rodapé */
+.coluna {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  padding: var(--e-12) var(--e-12) var(--e-8);
+}
+
+.rodape {
+  padding: var(--e-4) var(--e-12);
+  border-top: 1px solid var(--linha);
+  font-size: var(--t-xs);
+  letter-spacing: 0.02em;
+  color: var(--tinta-2); /* --tinta-3 não passa no contraste AA em texto pequeno */
+}

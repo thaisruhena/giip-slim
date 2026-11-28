@@ -1,0 +1,11 @@
+.aviso {
+  display: grid;
+  gap: var(--e-4);
+  max-width: 560px;
+  color: var(--tinta-2);
+}
+
+.acoes {
+  display: flex;
+  gap: var(--e-3);
+}

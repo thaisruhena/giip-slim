@@ -20,7 +20,7 @@ Sistema web do Banco de Projetos da GIIP (SPGG/RS). A equipe GIIP registra proje
 | --- | --- |
 | Front-end | React 18 + TypeScript (strict) + Vite |
 | Rotas | `react-router-dom` com **HashRouter** (GitHub Pages não tem rewrite de rotas) |
-| Dados, login, arquivos | Supabase: Postgres + Auth (link mágico por e-mail) + Storage, via `@supabase/supabase-js` |
+| Dados, login, arquivos | Supabase: Postgres + Auth (link mágico por e-mail, fluxo PKCE) + Storage, via `@supabase/supabase-js` |
 | Publicação | GitHub Pages por GitHub Actions (`.github/workflows/deploy.yml`) |
 | Testes | Vitest (unitários do motor e das regras); Playwright só se a Thaís pedir |
 | Formulários/validação | `react-hook-form` + `zod` |
@@ -33,7 +33,7 @@ Evite dependências novas além dessas; se precisar, justifique no plano.
 
 ## Segurança — regras inegociáveis
 
-1. O repositório é **público**. Nunca commite segredos. No front entram só `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` (a anon key é pública por desenho; a proteção é a RLS).
+1. O repositório é **público**. Nunca commite segredos. No front entram só `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (a publishable key é pública por desenho; a proteção é a RLS).
 2. A chave `service_role` do Supabase **nunca** aparece no código, em `.env` versionado, em workflow ou em log. Se precisar de operação administrativa, gere o SQL e peça para a Thaís rodar no SQL Editor do Supabase.
 3. Toda tabela tem RLS ligada. Acesso só para e-mails ativos em `equipe` (função `public.eh_equipe()` em `supabase/schema.sql`). Não confie em checagem só na tela.
 4. `versoes`, `pareceres` e `eventos` são **append-only** (triggers bloqueiam UPDATE/DELETE). Projetos são arquivados, nunca apagados.
