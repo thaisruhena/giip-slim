@@ -1,0 +1,52 @@
+.painel {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.vazio,
+.dica {
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  gap: var(--e-3);
+  align-items: end;
+}
+
+.formulario > .dica,
+.formulario > div[role] {
+  grid-column: 1 / -1;
+}
+
+.campo {
+  display: grid;
+  gap: var(--e-2);
+  min-width: 0;
+}
+
+.arquivo {
+  font: inherit;
+  font-size: var(--t-s);
+}
+
+.acao {
+  display: flex;
+}
+
+.nome {
+  word-break: break-word;
+}
+
+.carimbo {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.erro {
+  display: block;
+  font-size: var(--t-xs);
+  color: var(--vermelho);
+}

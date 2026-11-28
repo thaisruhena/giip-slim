@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PainelAnexos } from '../../componentes/PainelAnexos';
 import type { Evento, Versao } from '../../dados/projetos';
 import {
   ITENS_ESTUDOS,
@@ -8,7 +9,9 @@ import {
   NOMES_CAMPOS,
   normalizarFicha,
 } from '../../dominio/fichaPerfil';
-import { formatarDataHora, formatarMoeda, formatarNumero } from '../../dominio/formatos';
+import { coberturaGarantida, conferirCronograma, custeioAnualMedio } from '../../dominio/calculosProposta';
+import { formatarDataHora, formatarMoeda, formatarNumero, formatarPercentual } from '../../dominio/formatos';
+import { NOME_ESTAGIO, normalizarProposta } from '../../dominio/proposta';
 import { NOME_PORTE, type Porte } from '../../dominio/porte';
 import { NOME_SEMAFORO, type Semaforo } from '../../dominio/semaforo';
 import { NOME_STATUS, type Status } from '../../dominio/status';
@@ -43,7 +46,7 @@ function descricaoEvento(e: Evento): string {
 }
 
 export function Historico() {
-  const { eventos, versoes } = useProjeto();
+  const { projeto, eventos, versoes, anexos, recarregar } = useProjeto();
   const [aberta, setAberta] = useState<string | null>(null);
 
   return (
@@ -69,6 +72,13 @@ export function Historico() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section className={`${estilos.secao} ${estilos.inteira}`} aria-labelledby="anexos">
+        <h2 id="anexos" className="titulo-secao">
+          Anexos
+        </h2>
+        <PainelAnexos projetoId={projeto.id} anexos={anexos} permitirEnvio={projeto.status !== 'arquivado'} aoEnviar={recarregar} />
       </section>
 
       <section className={estilos.secao} aria-labelledby="versoes-enviadas">
@@ -99,7 +109,7 @@ export function Historico() {
                     {aberta === v.id ? 'Fechar' : 'Ver versão'}
                   </button>
                 </div>
-                {aberta === v.id && <VersaoCongelada versao={v} />}
+                {aberta === v.id && (v.fase === 'perfil' ? <VersaoCongelada versao={v} /> : <PropostaCongelada versao={v} />)}
               </li>
             ))}
           </ul>
@@ -156,6 +166,39 @@ function VersaoCongelada({ versao }: { versao: Versao }) {
     ],
   ];
 
+  return (
+    <dl className={estilos.congelada}>
+      {linhas.map(([rotulo, valor]) => (
+        <div key={rotulo} className={estilos.linhaCongelada}>
+          <dt className="rotulo">{rotulo}</dt>
+          <dd>{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+/** Resumo da proposta madura congelada. */
+function PropostaCongelada({ versao }: { versao: Versao }) {
+  const p = normalizarProposta(versao.conteudo);
+  const cron = conferirCronograma(p);
+  const linhas: [string, string][] = [
+    ['Diagnóstico', p.estrategica.diagnostico || '—'],
+    [
+      'Árvore de problemas',
+      `Causas: ${p.estrategica.arvore.causas.join('; ') || '—'}\nEfeitos: ${p.estrategica.arvore.efeitos.join('; ') || '—'}\nMeios: ${p.estrategica.arvore.meios.join('; ') || '—'}\nAções: ${p.estrategica.arvore.acoes.join('; ') || '—'}`,
+    ],
+    ['Escopo', p.estrategica.escopo || '—'],
+    ['Alternativas', p.economica.alternativas.map((a) => `${a.nome} · ${formatarMoeda(a.custo)}`).join('\n') || '—'],
+    ['Custo total', formatarMoeda(p.financeira.custoTotal)],
+    ['Cronograma', `${p.financeira.cronograma.map((c) => `${c.ano}: ${formatarMoeda(c.valor)}`).join(' · ') || '—'}\nSoma ${formatarMoeda(cron.soma)}${cron.aviso ? ' (diferença acima de 5%)' : ''}`],
+    ['Cobertura por fontes garantidas', formatarPercentual(coberturaGarantida(p))],
+    ['Custeio anual médio', formatarMoeda(custeioAnualMedio(p))],
+    ['Reserva para contingências', p.financeira.reservaPercentual === null ? '—' : `${formatarNumero(p.financeira.reservaPercentual, 1)}%`],
+    ['Estágio e modalidade', `${p.gerencial.estagio ? NOME_ESTAGIO[p.gerencial.estagio] : '—'} · ${p.gerencial.modalidade || '—'}`],
+    ['Riscos de execução', p.gerencial.riscos.map((r) => `${r.descricao} → ${r.mitigacao}`).join('\n') || '—'],
+    ['Monitoramento', `${p.gerencial.monitoramento || '—'} · indicador de entrega: ${p.gerencial.indicadorEntrega || '—'}`],
+  ];
   return (
     <dl className={estilos.congelada}>
       {linhas.map(([rotulo, valor]) => (

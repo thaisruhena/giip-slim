@@ -102,6 +102,10 @@ describe('botões da tela Resumo', () => {
     expect(transicoesManuais('rascunho')).toEqual(['arquivado']);
     expect(transicoesManuais('analise_p1')).toEqual([]);
     expect(transicoesManuais('reformulacao')).toEqual(['rascunho', 'arquivado']);
+    expect(transicoesManuais('reformulacao', { temProposta: true })).toEqual(['estudos', 'arquivado']);
+    expect(transicoesManuais('analise_p2')).toEqual([]);
+    expect(transicoesManuais('aguardando_cgip')).toEqual([]);
+    expect(transicoesManuais('estudos')).toEqual(['arquivado']);
     expect(transicoesManuais('arquivado')).toEqual(['rascunho']);
     expect(transicoesManuais('carteira')).toEqual(['loa', 'arquivado']);
   });

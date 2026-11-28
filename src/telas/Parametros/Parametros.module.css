@@ -1,0 +1,108 @@
+.tela {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.descricao {
+  max-width: 720px;
+  color: var(--tinta-2);
+}
+
+.grupo {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.nome {
+  position: static;
+  display: grid;
+  gap: 2px;
+  min-width: 220px;
+  font-size: var(--t-s);
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta);
+  white-space: normal;
+}
+
+.ajuda {
+  display: block;
+  font-size: var(--t-xs);
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+
+.valor {
+  max-width: 420px;
+  font-variant-numeric: tabular-nums;
+}
+
+.futura {
+  display: block;
+  font-size: var(--t-xs);
+  color: #7A5810;
+}
+
+.fonte {
+  max-width: 220px;
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.acoes {
+  white-space: nowrap;
+}
+
+.acoes > * + * {
+  margin-left: var(--e-3);
+}
+
+.historico {
+  display: grid;
+  gap: var(--e-2);
+  margin: 0;
+  padding-left: var(--e-6);
+  font-size: var(--t-s);
+}
+
+.editor {
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-4);
+  border: 1px solid var(--marca);
+  border-radius: var(--raio);
+  background: var(--papel);
+}
+
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--e-4);
+}
+
+.campo {
+  display: grid;
+  gap: var(--e-2);
+  min-width: 160px;
+}
+
+.largo {
+  flex: 1;
+  min-width: 280px;
+}
+
+.total {
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+}
+
+.fator {
+  width: 160px;
+}
+
+.botoes {
+  display: flex;
+  gap: var(--e-3);
+}

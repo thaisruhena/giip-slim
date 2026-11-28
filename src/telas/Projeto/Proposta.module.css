@@ -1,0 +1,114 @@
+.calculos {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--e-6);
+  margin: 0;
+}
+
+.indicadores > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+
+.indicadores dt {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.indicadores dd {
+  margin: 0;
+  font-size: var(--t-l);
+}
+
+.indicadores dd.sub,
+.sub {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.indicadores dd.alerta,
+.alerta {
+  font-size: var(--t-xs);
+  color: #7A5810;
+}
+
+.pergunta {
+  font-weight: 400;
+  color: var(--tinta-2);
+}
+
+.ajuda {
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+}
+
+.arvore {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--e-3);
+  margin-top: var(--e-2);
+}
+
+.campoLista {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.populacao {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--e-3);
+  grid-column: 1 / -1;
+}
+
+.metade {
+  display: grid;
+  align-content: start;
+  gap: var(--e-2);
+  grid-column: span 2;
+  min-width: 0;
+}
+
+.tabelaEdicao td {
+  padding: var(--e-1) var(--e-2);
+}
+
+.colAno {
+  width: 84px;
+}
+
+.colTipo {
+  width: 140px;
+}
+
+.colValor {
+  width: 160px;
+}
+
+.colNatureza {
+  min-width: 180px;
+}
+
+.rolagemHorizontal {
+  overflow-x: auto;
+  margin: var(--e-2) 0;
+}
+
+.tabelaCusteio td {
+  min-width: 92px;
+  padding: var(--e-1);
+}
+
+.tabelaCusteio tfoot th,
+.tabelaCusteio tfoot td {
+  padding: var(--e-2);
+  font-size: var(--t-s);
+  font-weight: 600;
+  position: static;
+}

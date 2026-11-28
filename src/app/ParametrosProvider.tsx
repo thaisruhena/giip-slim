@@ -4,7 +4,9 @@ import { carregarParametrosVigentes, type ParametrosVigentes } from '../dados/pa
 import { Aviso } from '../componentes/Aviso';
 import { useCarregar } from './useCarregar';
 
-const ContextoParametros = createContext<ParametrosVigentes | null>(null);
+type ValorParametros = ParametrosVigentes & { recarregar: () => void };
+
+const ContextoParametros = createContext<ValorParametros | null>(null);
 
 /** Carrega os parâmetros vigentes uma vez para as telas protegidas. */
 export function ParametrosProvider({ children }: { children?: ReactNode }) {
@@ -21,10 +23,12 @@ export function ParametrosProvider({ children }: { children?: ReactNode }) {
     return <p role="status">Carregando…</p>;
   }
 
-  return <ContextoParametros.Provider value={dados}>{children ?? <Outlet />}</ContextoParametros.Provider>;
+  return (
+    <ContextoParametros.Provider value={{ ...dados, recarregar }}>{children ?? <Outlet />}</ContextoParametros.Provider>
+  );
 }
 
-export function useParametros(): ParametrosVigentes {
+export function useParametros(): ValorParametros {
   const valor = useContext(ContextoParametros);
   if (!valor) throw new Error('useParametros precisa estar dentro de <ParametrosProvider>.');
   return valor;

@@ -3,6 +3,7 @@ import type { CondicaoNova, SituacaoCondicao } from '../dominio/condicoes';
 import type { Pesos } from '../dominio/notaPonderada';
 import type { Porte } from '../dominio/porte';
 import type { Dimensao, Nota, Notas, Semaforo } from '../dominio/semaforo';
+import type { Proposta } from '../dominio/proposta';
 import type { Status } from '../dominio/status';
 import { cliente, ErroOperacao, verificar } from './cliente';
 
@@ -26,6 +27,7 @@ export interface Projeto {
   potencial_ppp: boolean | null;
   teste_retroativo: boolean;
   rascunho_perfil: unknown;
+  rascunho_proposta: unknown;
   criado_por: string;
   criado_em: string;
   atualizado_em: string;
@@ -36,7 +38,8 @@ export interface Versao {
   projeto_id: string;
   fase: 'perfil' | 'proposta';
   numero: number;
-  conteudo: ConteudoVersaoPerfil;
+  /** Ficha (fase 'perfil') ou proposta (fase 'proposta'), congelada no envio. */
+  conteudo: ConteudoVersaoPerfil & Record<string, unknown>;
   enviada_por: string;
   enviada_em: string;
 }
@@ -59,6 +62,7 @@ export interface Parecer {
   semaforo: Semaforo;
   nota_ponderada: number | null;
   pesos_usados: Pesos | null;
+  pdf_caminho: string | null;
   autor: string;
   criado_em: string;
 }
@@ -111,7 +115,7 @@ function normalizarProjeto(p: Projeto): Projeto {
 const COLUNAS_LISTA =
   'id, nome, orgao, eixo, regioes_funcionais, municipios, origem_recurso, codigo_origem, valor_estimado, porte, status, semaforo_atual, nota_ponderada_atual, custeio_anual_estimado, potencial_ppp, teste_retroativo, criado_por, criado_em, atualizado_em';
 
-export type ProjetoResumo = Omit<Projeto, 'rascunho_perfil'>;
+export type ProjetoResumo = Omit<Projeto, 'rascunho_perfil' | 'rascunho_proposta'>;
 
 export async function listarProjetos(): Promise<ProjetoResumo[]> {
   const linhas = verificar(await cliente().from('projetos').select(COLUNAS_LISTA).order('atualizado_em', { ascending: false }));
@@ -238,4 +242,65 @@ export async function registrarParecerPortao1(projetoId: string, dados: DadosPar
 
 export async function cumprirCondicao(condicaoId: string, evidencia: string): Promise<void> {
   verificar(await cliente().rpc('cumprir_condicao', { p_condicao: condicaoId, p_evidencia: evidencia.trim() }));
+}
+
+// ---------- Portão 2 ----------
+
+/** Salva o rascunho da proposta madura. Não muda status nem valor oficial. */
+export async function salvarRascunhoProposta(id: string, proposta: Proposta): Promise<void> {
+  verificar(await cliente().from('projetos').update({ rascunho_proposta: proposta }).eq('id', id));
+}
+
+/** Envia a proposta ao Portão 2: congela a versão, atualiza o valor (e o porte) e muda o status. */
+export async function enviarProposta(id: string, proposta: Proposta, custeioAnual: number | null): Promise<number> {
+  const numero = verificar(
+    await cliente().rpc('enviar_proposta', {
+      p_projeto: id,
+      p_conteudo: proposta,
+      p_valor: proposta.financeira.custoTotal,
+      p_custeio: custeioAnual,
+    }),
+  );
+  return Number(numero);
+}
+
+export async function registrarParecerPortao2(
+  projetoId: string,
+  tipo: 'analista' | 'revisor' | 'consenso',
+  dados: DadosParecer,
+): Promise<string> {
+  const id = verificar(
+    await cliente().rpc('registrar_parecer_portao2', {
+      p_projeto: projetoId,
+      p_tipo: tipo,
+      p_notas: dados.notas,
+      p_justificativas: dados.justificativas,
+      p_nota_ponderada: dados.notaPonderada,
+      p_pesos: dados.pesos,
+      p_condicoes: dados.condicoes.map((c) => ({
+        descricao: c.descricao.trim(),
+        dimensao: c.dimensao,
+        prazo: c.prazo,
+        responsavel: c.responsavel.trim(),
+      })),
+    }),
+  );
+  return String(id);
+}
+
+/** Segue para Revisão independente (grande) ou Aguardando CGIP, conferido pelo banco. */
+export async function avancarPortao2(projetoId: string, motivo: string | null): Promise<Status> {
+  return verificar(
+    await cliente().rpc('avancar_portao2', { p_projeto: projetoId, p_motivo: motivo?.trim() || null }),
+  ) as Status;
+}
+
+/** Dimensões divergentes entre analista e revisor (null enquanto não houver os dois pareceres). */
+export async function divergenciaPortao2(versaoId: string): Promise<Dimensao[] | null> {
+  return verificar(await cliente().rpc('divergencia_portao2', { p_versao: versaoId })) as Dimensao[] | null;
+}
+
+/** O usuário logado é o autor do parecer do analista desta versão? */
+export async function souAutorAnalistaPortao2(versaoId: string): Promise<boolean> {
+  return Boolean(verificar(await cliente().rpc('eh_autor_analista_p2', { p_versao: versaoId })));
 }

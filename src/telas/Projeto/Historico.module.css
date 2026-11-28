@@ -100,3 +100,7 @@
   font-size: var(--t-s);
   white-space: pre-wrap;
 }
+
+.inteira {
+  grid-column: 1 / -1;
+}

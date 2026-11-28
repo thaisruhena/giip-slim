@@ -28,6 +28,14 @@ A versão 1 é o Banco de Projetos da GIIP funcionando: um sistema web em que a 
 - **Identidade visual:** própria, sofisticada e limpa (ver `docs/design.md`).
 - **Supabase:** plano gratuito.
 
+### Definições da Etapa 2 (28/11/2026)
+
+- **Dupla nota sem divergência:** quando analista e revisor diferem em até 1 ponto em todas as dimensões, valem as notas do **analista**; a revisão fica no histórico como controle de qualidade. Com divergência (2 pontos ou mais em alguma dimensão), vale o **parecer de consenso**.
+- **Revisor é outra pessoa:** o banco impede que o autor do parecer do analista registre a revisão independente do mesmo projeto.
+- **Maturidade:** o anexo pode ser ligado a um item do checklist do campo 12 (coluna `anexos.item_checklist`); conta como maduro o item concluído e com anexo. Itens "não se aplica" ficam fora da conta.
+- **Custeio anual após a entrega:** para o percentual sobre o investimento, usa-se a média dos anos preenchidos no custeio por natureza (até 10 anos).
+- **Envio da proposta:** exige só o custo total (que pode mudar o porte); os demais itens aparecem no indicador de completude e pesam no parecer.
+
 ### Fora da versão 1
 
 - Acesso dos órgãos proponentes e do CGIP com login próprio.
@@ -341,6 +349,8 @@ Estes pontos não impedem começar, mas precisam de resposta antes da etapa indi
 - [ ] Formato dos códigos do PPA (Etapa 1). Enquanto não houver, o campo aceita texto livre.
 - [ ] Lista de eixos ou setores (Etapa 1). Proposta: usar os eixos do Funrigs para o teste.
 - [ ] Exemplos da régua 0 a 3 revisados pela equipe (Etapa 2; calibrar de novo no teste do Funrigs).
+- [ ] Pesos da nota ponderada "por ano da LOA": hoje seguem a data de vigência do parâmetro. Definir se cada parecer deve usar os pesos do ano da LOA a que o projeto concorre (Etapa 4).
+- [ ] Itens obrigatórios da proposta madura para o envio ao Portão 2 (hoje só o custo total; os demais são indicador de completude).
 - [ ] Amostra de 20 a 30 projetos do Funrigs, estratificada por eixo e porte (Etapa 4).
 
 ## Fontes
