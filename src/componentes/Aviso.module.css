@@ -1,0 +1,29 @@
+.aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--raio);
+  font-size: var(--t-s);
+}
+
+.erro {
+  background: var(--vermelho-fundo);
+  color: var(--vermelho);
+}
+
+.sucesso {
+  background: var(--verde-fundo);
+  color: var(--verde);
+}
+
+.atencao {
+  background: var(--amarelo-fundo);
+  color: #7A5810; /* ocre escuro: contraste AA sobre o fundo amarelo */
+}
+
+.info {
+  background: var(--marca-suave);
+  color: var(--marca);
+}

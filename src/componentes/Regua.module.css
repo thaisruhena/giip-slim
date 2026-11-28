@@ -1,0 +1,41 @@
+.regua {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+
+.coluna {
+  display: grid;
+  align-content: start;
+  gap: var(--e-1);
+  padding: var(--e-3);
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.coluna + .coluna {
+  border-left: 1px solid var(--linha);
+}
+
+.escolhida {
+  background: var(--marca-suave);
+  color: var(--tinta);
+}
+
+.numero {
+  font-family: var(--fonte-titulo);
+  font-size: var(--t-l);
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.geral {
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+.exemplo {
+  line-height: 1.4;
+}

@@ -1,0 +1,81 @@
+.semaforo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-1);
+  padding: 2px var(--e-2);
+  border-radius: 999px;
+  font-size: var(--t-s);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ponto {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.verde {
+  background: var(--verde-fundo);
+  color: var(--verde);
+}
+
+.amarelo {
+  background: var(--amarelo-fundo);
+  color: #7A5810; /* ocre escuro: contraste AA sobre o fundo amarelo */
+}
+
+.amarelo .ponto {
+  color: var(--amarelo);
+}
+
+.vermelho {
+  background: var(--vermelho-fundo);
+  color: var(--vermelho);
+}
+
+/* Em tabelas: só ponto + palavra, sem fundo */
+.curto {
+  padding: 0;
+  background: none;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px var(--e-2);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: var(--t-s);
+  white-space: nowrap;
+}
+
+.porteGrupo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+
+.porte {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: help;
+}
+
+.fronteira {
+  color: #7A5810;
+  font-size: var(--t-xs);
+  white-space: nowrap;
+}
+
+.vazio {
+  color: var(--tinta-2);
+  font-size: var(--t-s);
+}

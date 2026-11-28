@@ -1,0 +1,75 @@
+.tela {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-4);
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: minmax(200px, 2fr) repeat(5, minmax(0, 1fr));
+  gap: var(--e-3);
+  align-items: end;
+}
+
+.busca,
+.filtro {
+  display: grid;
+  gap: var(--e-2);
+  min-width: 0;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-4);
+}
+
+.contagem {
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+}
+
+.exportar {
+  display: flex;
+  gap: var(--e-2);
+}
+
+.rolagem {
+  max-height: calc(100vh - 340px);
+  min-height: 240px;
+  overflow: auto;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.nome {
+  display: block;
+  color: var(--tinta);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.nome:hover {
+  color: var(--marca);
+  text-decoration: underline;
+}
+
+.sub {
+  display: block;
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.semResultado {
+  padding: var(--e-6);
+  color: var(--tinta-2);
+  text-align: center;
+}

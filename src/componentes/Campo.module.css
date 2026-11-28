@@ -1,0 +1,53 @@
+.campo {
+  display: grid;
+  align-content: start;
+  gap: var(--e-2);
+  min-width: 0;
+}
+
+.cheia {
+  grid-column: 1 / -1;
+}
+
+.media {
+  grid-column: span 2;
+}
+
+.curta {
+  grid-column: span 1;
+}
+
+.dica {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.erro {
+  font-size: var(--t-xs);
+  color: var(--vermelho);
+}
+
+.numero {
+  position: relative;
+  display: grid;
+  gap: var(--e-1);
+}
+
+.prefixo {
+  position: absolute;
+  top: 0;
+  left: var(--e-3);
+  display: flex;
+  align-items: center;
+  height: 40px;
+  color: var(--tinta-2);
+  font-size: var(--t-s);
+}
+
+.entradaNumero {
+  text-align: right;
+}
+
+.comPrefixo {
+  padding-left: 40px;
+}

@@ -1,0 +1,102 @@
+.tela {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--e-8);
+  align-items: start;
+}
+
+.secao {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.linha {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.evento {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--e-3);
+  padding-bottom: var(--e-4);
+}
+
+.evento::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  bottom: 0;
+  left: 7px;
+  width: 1px;
+  background: var(--linha);
+}
+
+.evento:last-child::before {
+  display: none;
+}
+
+.marcador {
+  width: 9px;
+  height: 9px;
+  margin: 6px 0 0 3px;
+  border-radius: 50%;
+  background: var(--detalhe);
+}
+
+.corpo {
+  display: grid;
+  gap: 2px;
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e-2);
+}
+
+.motivo {
+  font-size: var(--t-s);
+}
+
+.carimbo {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.versoes {
+  display: grid;
+  gap: var(--e-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cabecaVersao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+
+.congelada {
+  display: grid;
+  gap: var(--e-3);
+  margin: var(--e-4) 0 0;
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--linha);
+}
+
+.linhaCongelada {
+  display: grid;
+  gap: 2px;
+}
+
+.linhaCongelada dd {
+  margin: 0;
+  font-size: var(--t-s);
+  white-space: pre-wrap;
+}

@@ -3,9 +3,16 @@ import { BancoProjetos } from '../telas/BancoProjetos/BancoProjetos';
 import { Entrar } from '../telas/Entrar/Entrar';
 import { Painel } from '../telas/Painel/Painel';
 import { Parametros } from '../telas/Parametros/Parametros';
+import { Ficha } from '../telas/Projeto/Ficha';
+import { Historico } from '../telas/Projeto/Historico';
+import { NovoProjeto } from '../telas/Projeto/NovoProjeto';
+import { Parecer } from '../telas/Projeto/Parecer';
+import { Projeto } from '../telas/Projeto/Projeto';
+import { Resumo } from '../telas/Projeto/Resumo';
 import { Sobre } from '../telas/Sobre/Sobre';
 import { AuthProvider } from './AuthProvider';
 import { Layout } from './Layout';
+import { ParametrosProvider } from './ParametrosProvider';
 import { RotaProtegida } from './RotaProtegida';
 
 // HashRouter: o GitHub Pages não reescreve rotas, então elas ficam depois do # (".../giip-slim/#/painel").
@@ -18,9 +25,18 @@ export function App() {
             <Route path="/entrar" element={<Entrar />} />
             <Route path="/sobre" element={<Sobre />} />
             <Route element={<RotaProtegida />}>
-              <Route path="/painel" element={<Painel />} />
-              <Route path="/projetos" element={<BancoProjetos />} />
-              <Route path="/parametros" element={<Parametros />} />
+              <Route element={<ParametrosProvider />}>
+                <Route path="/painel" element={<Painel />} />
+                <Route path="/projetos" element={<BancoProjetos />} />
+                <Route path="/projetos/novo" element={<NovoProjeto />} />
+                <Route path="/projetos/:id" element={<Projeto />}>
+                  <Route index element={<Resumo />} />
+                  <Route path="ficha" element={<Ficha />} />
+                  <Route path="parecer" element={<Parecer />} />
+                  <Route path="historico" element={<Historico />} />
+                </Route>
+                <Route path="/parametros" element={<Parametros />} />
+              </Route>
             </Route>
             <Route path="*" element={<Navigate to="/painel" replace />} />
           </Route>
