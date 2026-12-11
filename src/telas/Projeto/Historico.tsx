@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { PainelAnexos } from '../../componentes/PainelAnexos';
+import { baixarJson } from '../../dados/exportar';
+import { hojeISO } from '../../dominio/formatos';
 import type { Evento, Versao } from '../../dados/projetos';
 import {
   ITENS_ESTUDOS,
@@ -46,7 +48,7 @@ function descricaoEvento(e: Evento): string {
 }
 
 export function Historico() {
-  const { projeto, eventos, versoes, anexos, recarregar } = useProjeto();
+  const { projeto, eventos, versoes, anexos, pareceres, condicoes, avaliacoes, recarregar } = useProjeto();
   const [aberta, setAberta] = useState<string | null>(null);
 
   return (
@@ -73,6 +75,21 @@ export function Historico() {
           ))}
         </ol>
       </section>
+
+      <div className={estilos.inteira}>
+        <button
+          type="button"
+          className="botao botao-pequeno"
+          onClick={() =>
+            baixarJson(
+              { gerado_em: new Date().toISOString(), projeto, versoes, pareceres, condicoes, eventos, anexos, avaliacoes_economicas: avaliacoes },
+              `projeto-${(projeto.codigo_origem || projeto.id).replace(/[^A-Za-z0-9-]+/g, '-')}-${hojeISO()}.json`,
+            )
+          }
+        >
+          Baixar projeto completo (JSON)
+        </button>
+      </div>
 
       <section className={`${estilos.secao} ${estilos.inteira}`} aria-labelledby="anexos">
         <h2 id="anexos" className="titulo-secao">

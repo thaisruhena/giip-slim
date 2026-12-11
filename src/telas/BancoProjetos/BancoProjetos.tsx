@@ -6,7 +6,9 @@ import { Aviso } from '../../componentes/Aviso';
 import { EtiquetaPorte, SeloSemaforo, SeloStatus } from '../../componentes/Selos';
 import { mensagemDeErro } from '../../dados/cliente';
 import { criarExemploProtasio } from '../../dados/exemplo';
-import { baixarCsv, baixarXlsx } from '../../dados/exportar';
+import { baixarCsv, baixarJson, baixarXlsx, linhasParaCsv } from '../../dados/exportar';
+import { carregarBackupGeral, carregarTabelasPowerBI } from '../../dados/painel';
+import { ImportarPlanilha } from './ImportarPlanilha';
 import { parametrosDoMotor } from '../../motor/parametros';
 import { listarProjetos, ultimaMudancaDeStatus } from '../../dados/projetos';
 import { linhasExportacao, nomeArquivoExportacao } from '../../dominio/exportacao';
@@ -36,6 +38,27 @@ export function BancoProjetos() {
   const { dados, erro, carregando, recarregar } = useCarregar('banco-projetos', carregar);
   const navegar = useNavigate();
   const [exemplo, setExemplo] = useState<{ ocupado: boolean; erro: string | null }>({ ocupado: false, erro: null });
+  const [importando, setImportando] = useState(false);
+  const [aviso, setAviso] = useState<{ tipo: 'sucesso' | 'erro'; texto: string } | null>(null);
+
+  async function exportarGeral(tipo: 'powerbi' | 'backup') {
+    setAviso(null);
+    try {
+      const hoje = hojeISO();
+      if (tipo === 'backup') {
+        baixarJson({ gerado_em: new Date().toISOString(), tabelas: await carregarBackupGeral() }, `giip-slim-backup-${hoje}.json`);
+        setAviso({ tipo: 'sucesso', texto: 'Backup geral baixado (JSON). Os arquivos anexados ficam no armazenamento do Supabase e não entram no backup.' });
+      } else {
+        const tabelas = await carregarTabelasPowerBI();
+        for (const [nome, linhas] of Object.entries(tabelas)) {
+          await baixarCsv(linhasParaCsv(linhas), `powerbi-${nome}-${hoje}.csv`);
+        }
+        setAviso({ tipo: 'sucesso', texto: 'Tabelas para o Power BI baixadas: projetos, pareceres, condições e eventos (.csv, ligadas pelos IDs). Se o navegador perguntar, permita vários downloads.' });
+      }
+    } catch (e) {
+      setAviso({ tipo: 'erro', texto: mensagemDeErro(e) });
+    }
+  }
 
   async function carregarExemplo() {
     setExemplo({ ocupado: true, erro: null });
@@ -110,6 +133,9 @@ export function BancoProjetos() {
           Banco de Projetos
         </h1>
         <div className={estilos.acoesTopo}>
+          <button type="button" className="botao" onClick={() => setImportando(true)} aria-expanded={importando}>
+            Importar planilha
+          </button>
           <button
             type="button"
             className="botao"
@@ -125,6 +151,18 @@ export function BancoProjetos() {
         </div>
       </header>
       {exemplo.erro && <Aviso tipo="erro">{exemplo.erro}</Aviso>}
+      {aviso && <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso>}
+      {importando && (
+        <ImportarPlanilha
+          aoFechar={() => setImportando(false)}
+          aoImportar={(qtd) => {
+            setImportando(false);
+            setStatus('todos');
+            setAviso({ tipo: 'sucesso', texto: `${qtd} projeto(s) importado(s) como teste retroativo, em Em análise · Portão 1.` });
+            recarregar();
+          }}
+        />
+      )}
 
       <div className={estilos.filtros} role="search">
         <div className={estilos.busca}>
@@ -196,6 +234,17 @@ export function BancoProjetos() {
           <button type="button" className="botao botao-pequeno" onClick={() => exportar('csv')} disabled={!filtrados.length}>
             Exportar .csv
           </button>
+          <details className={estilos.menuExportar}>
+            <summary className="botao botao-pequeno">Mais exportações</summary>
+            <div className={estilos.opcoesExportar}>
+              <button type="button" onClick={() => void exportarGeral('powerbi')}>
+                Tabelas para o Power BI (.csv)
+              </button>
+              <button type="button" onClick={() => void exportarGeral('backup')}>
+                Backup geral (JSON)
+              </button>
+            </div>
+          </details>
         </div>
       </div>
 

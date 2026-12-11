@@ -44,6 +44,14 @@ A versão 1 é o Banco de Projetos da GIIP funcionando: um sistema web em que a 
 - **Teto da nota Econômica:** vale quando o último cálculo salvo do projeto é a análise completa (os 19 alertas só se aplicam a ela). Alerta com justificativa escrita não conta como aberto, como na AvaliaRS.
 - **Histórico de cálculos:** cada "Salvar cálculo" grava uma linha nova em `avaliacoes_economicas`, com entradas, resultados, alertas e a cópia dos parâmetros usados; a tela abre a partir do último cálculo salvo.
 
+### Definições da Etapa 4 (11/12/2026)
+
+- **Importação:** feita por uma função do banco (`supabase/006_importacao.sql`) que grava todas as linhas válidas de uma vez (ou todas, ou nenhuma). Linhas com erro aparecem na prévia e ficam de fora. Código de origem repetido (no arquivo ou já cadastrado) é erro; região ou fonte fora da lista é só aviso.
+- **Desembolso sem cronograma:** projetos sem proposta madura (pequenos) entram na simulação e no gráfico "Carteira × orçamento" com o custo total no primeiro ano.
+- **Custeio futuro:** da proposta, pelo custeio por natureza a partir do ano seguinte ao fim do cronograma; sem proposta, o custeio anual da ficha a partir do ano seguinte, por 10 anos. Somam os projetos em Carteira priorizada e Na LOA.
+- **Carteira:** a fila traz os projetos em Carteira priorizada da carteira real (sem o teste retroativo), em tela própria no menu. A simulação percorre a fila e marca como "cabe" o projeto cujo desembolso acumulado não passa do orçamento acumulado em nenhum ano; quem não cabe é pulado. O ajuste manual de posição fica registrado como evento "outro" no histórico, com a justificativa.
+- **Exportações:** os .csv (lista e Power BI) usam separador ";", vírgula decimal e UTF-8, como o Excel e o Power BI em português esperam. O backup geral em JSON traz as tabelas; os arquivos anexados ficam no armazenamento e não entram.
+
 ### Fora da versão 1
 
 - Acesso dos órgãos proponentes e do CGIP com login próprio.
