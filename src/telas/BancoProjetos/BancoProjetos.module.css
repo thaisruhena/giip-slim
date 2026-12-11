@@ -78,3 +78,109 @@
   display: flex;
   gap: var(--e-3);
 }
+
+/* Importação */
+.importar {
+  display: grid;
+  gap: var(--e-4);
+  border-color: var(--marca);
+}
+
+.cabecaImportar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.passos {
+  display: grid;
+  gap: var(--e-2);
+  margin: 0;
+  padding-left: var(--e-6);
+  font-size: var(--t-s);
+}
+
+.resumoPrevia {
+  font-size: var(--t-s);
+}
+
+.rolagemPrevia {
+  position: relative;
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+
+.linhaErro {
+  background: var(--vermelho-fundo);
+}
+
+.mensagens {
+  margin: 0;
+  padding-left: var(--e-4);
+  font-size: var(--t-xs);
+}
+
+.ok {
+  color: var(--verde);
+  font-weight: 500;
+}
+
+.erro {
+  color: var(--vermelho);
+}
+
+.aviso {
+  color: #7A5810;
+}
+
+.acoesImportar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--e-3);
+}
+
+.menuExportar {
+  position: relative;
+}
+
+.menuExportar summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.menuExportar summary::-webkit-details-marker {
+  display: none;
+}
+
+.opcoesExportar {
+  position: absolute;
+  right: 0;
+  z-index: 5;
+  display: grid;
+  min-width: 260px;
+  margin-top: var(--e-1);
+  padding: var(--e-2);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  box-shadow: 0 4px 16px rgba(28, 31, 35, 0.1);
+}
+
+.opcoesExportar button {
+  padding: var(--e-2) var(--e-3);
+  border: 0;
+  border-radius: var(--raio);
+  background: none;
+  color: var(--tinta);
+  font: inherit;
+  font-size: var(--t-s);
+  text-align: left;
+  cursor: pointer;
+}
+
+.opcoesExportar button:hover,
+.opcoesExportar button:focus-visible {
+  background: var(--marca-suave);
+}

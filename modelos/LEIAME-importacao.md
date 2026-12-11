@@ -23,3 +23,5 @@ Arquivo: `importacao-funrigs.csv` — separador `;`, codificação UTF-8, abre d
 | c12_… | Campo 12 · estudos e licenças | `nao_iniciado`, `em_andamento`, `concluido` ou `nao_se_aplica` |
 
 Na importação, o sistema mostra a prévia com os erros por linha antes de gravar. Os projetos entram com status **Em análise · Portão 1** e a marca **teste retroativo**, fora da carteira real.
+
+**Arquivo de teste:** `teste-5-projetos-ficticios.csv` traz 5 projetos fictícios (pequeno, médio e grande, alguns com campos vazios) e 1 linha com erros de propósito, para conferir a prévia. Não use em produção.

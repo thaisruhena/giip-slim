@@ -1,0 +1,97 @@
+.tela {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.tela > * {
+  min-width: 0;
+}
+
+.topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-4);
+}
+
+.alternancia {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--linha-forte);
+  border-radius: var(--raio);
+  background: var(--cartao);
+}
+
+.opcao {
+  padding: var(--e-2) var(--e-4);
+  border: 0;
+  border-radius: calc(var(--raio) - 2px);
+  background: none;
+  color: var(--tinta-2);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.opcaoAtiva {
+  background: var(--marca);
+  color: #fff;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--e-3);
+}
+
+.filtro {
+  display: grid;
+  gap: var(--e-1);
+  min-width: 0;
+}
+
+.contagem {
+  font-size: var(--t-s);
+  color: var(--tinta-2);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-4);
+}
+
+.cartao {
+  display: grid;
+  align-content: start;
+  gap: var(--e-2);
+  min-width: 0;
+}
+
+.largo {
+  grid-column: 1 / -1;
+}
+
+.nota {
+  font-size: var(--t-xs);
+  color: var(--tinta-2);
+}
+
+.vazio {
+  padding: var(--e-6) 0;
+  color: var(--tinta-2);
+  font-size: var(--t-s);
+  text-align: center;
+}
+
+.orcamento {
+  display: grid;
+  gap: var(--e-1);
+  max-width: 240px;
+}
+
+.duas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-6);
+}

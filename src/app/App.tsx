@@ -1,8 +1,9 @@
+import { lazy, Suspense } from 'react';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Avaliacao } from '../telas/Projeto/Avaliacao';
 import { BancoProjetos } from '../telas/BancoProjetos/BancoProjetos';
+import { Carteira } from '../telas/Carteira/Carteira';
 import { Entrar } from '../telas/Entrar/Entrar';
-import { Painel } from '../telas/Painel/Painel';
 import { Parametros } from '../telas/Parametros/Parametros';
 import { Ficha } from '../telas/Projeto/Ficha';
 import { Historico } from '../telas/Projeto/Historico';
@@ -17,6 +18,9 @@ import { Layout } from './Layout';
 import { ParametrosProvider } from './ParametrosProvider';
 import { RotaProtegida } from './RotaProtegida';
 
+// O Painel usa a biblioteca de gráficos: só é baixado quando a tela abre.
+const Painel = lazy(() => import('../telas/Painel/Painel').then((m) => ({ default: m.Painel })));
+
 // HashRouter: o GitHub Pages não reescreve rotas, então elas ficam depois do # (".../giip-slim/#/painel").
 export function App() {
   return (
@@ -28,7 +32,15 @@ export function App() {
             <Route path="/sobre" element={<Sobre />} />
             <Route element={<RotaProtegida />}>
               <Route element={<ParametrosProvider />}>
-                <Route path="/painel" element={<Painel />} />
+                <Route
+                  path="/painel"
+                  element={
+                    <Suspense fallback={<p role="status">Carregando o painel…</p>}>
+                      <Painel />
+                    </Suspense>
+                  }
+                />
+                <Route path="/carteira" element={<Carteira />} />
                 <Route path="/projetos" element={<BancoProjetos />} />
                 <Route path="/projetos/novo" element={<NovoProjeto />} />
                 <Route path="/projetos/:id" element={<Projeto />}>

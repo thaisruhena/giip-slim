@@ -5,6 +5,7 @@ import estilos from './Layout.module.css';
 const itensMenu = [
   { para: '/painel', rotulo: 'Painel' },
   { para: '/projetos', rotulo: 'Banco de Projetos' },
+  { para: '/carteira', rotulo: 'Carteira' },
   { para: '/parametros', rotulo: 'Parâmetros' },
 ];
 
