@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useParametros } from '../../app/ParametrosProvider';
 import { useCarregar } from '../../app/useCarregar';
 import { Aviso } from '../../componentes/Aviso';
 import { EtiquetaPorte, SeloSemaforo, SeloStatus } from '../../componentes/Selos';
+import { mensagemDeErro } from '../../dados/cliente';
+import { criarExemploProtasio } from '../../dados/exemplo';
 import { baixarCsv, baixarXlsx } from '../../dados/exportar';
+import { parametrosDoMotor } from '../../motor/parametros';
 import { listarProjetos, ultimaMudancaDeStatus } from '../../dados/projetos';
 import { linhasExportacao, nomeArquivoExportacao } from '../../dominio/exportacao';
 import { diasDesde, formatarMoeda, hojeISO } from '../../dominio/formatos';
@@ -31,6 +34,18 @@ type FiltroStatus = Status | 'ativos' | 'todos';
 export function BancoProjetos() {
   const parametros = useParametros();
   const { dados, erro, carregando, recarregar } = useCarregar('banco-projetos', carregar);
+  const navegar = useNavigate();
+  const [exemplo, setExemplo] = useState<{ ocupado: boolean; erro: string | null }>({ ocupado: false, erro: null });
+
+  async function carregarExemplo() {
+    setExemplo({ ocupado: true, erro: null });
+    try {
+      const id = await criarExemploProtasio(parametrosDoMotor(parametros.brutos));
+      navegar(`/projetos/${id}/avaliacao`);
+    } catch (e) {
+      setExemplo({ ocupado: false, erro: mensagemDeErro(e) });
+    }
+  }
 
   const [busca, setBusca] = useState('');
   const [orgao, setOrgao] = useState('');
@@ -94,10 +109,22 @@ export function BancoProjetos() {
         <h1 id="titulo-tela" className="titulo-tela">
           Banco de Projetos
         </h1>
-        <Link to="/projetos/novo" className="botao botao-primario">
-          Novo projeto
-        </Link>
+        <div className={estilos.acoesTopo}>
+          <button
+            type="button"
+            className="botao"
+            onClick={() => void carregarExemplo()}
+            disabled={exemplo.ocupado}
+            title="Cria um projeto de treinamento (teste retroativo) com o caso de referência Protásio Alves e o cálculo do motor"
+          >
+            {exemplo.ocupado ? 'Criando exemplo…' : 'Carregar exemplo Protásio'}
+          </button>
+          <Link to="/projetos/novo" className="botao botao-primario">
+            Novo projeto
+          </Link>
+        </div>
       </header>
+      {exemplo.erro && <Aviso tipo="erro">{exemplo.erro}</Aviso>}
 
       <div className={estilos.filtros} role="search">
         <div className={estilos.busca}>

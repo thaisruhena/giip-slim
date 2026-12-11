@@ -16,6 +16,7 @@ import {
   type Versao,
 } from '../../dados/projetos';
 import { listarAnexos, type Anexo } from '../../dados/anexos';
+import { listarAvaliacoes, type AvaliacaoEconomica } from '../../dados/avaliacoes';
 import { formatarMoeda } from '../../dominio/formatos';
 import { corteProximo, NOME_PORTE } from '../../dominio/porte';
 import estilos from './Projeto.module.css';
@@ -27,6 +28,8 @@ export interface DadosProjeto {
   condicoes: Condicao[];
   eventos: Evento[];
   anexos: Anexo[];
+  /** Cálculos do motor econômico salvos, do mais recente para o mais antigo. */
+  avaliacoes: AvaliacaoEconomica[];
 }
 
 export interface ContextoProjeto extends DadosProjeto {
@@ -34,15 +37,16 @@ export interface ContextoProjeto extends DadosProjeto {
 }
 
 async function carregarProjeto(id: string): Promise<DadosProjeto> {
-  const [projeto, versoes, pareceres, condicoes, eventos, anexos] = await Promise.all([
+  const [projeto, versoes, pareceres, condicoes, eventos, anexos, avaliacoes] = await Promise.all([
     obterProjeto(id),
     listarVersoes(id),
     listarPareceres(id),
     listarCondicoes(id),
     listarEventos(id),
     listarAnexos(id),
+    listarAvaliacoes(id),
   ]);
-  return { projeto, versoes, pareceres, condicoes, eventos, anexos };
+  return { projeto, versoes, pareceres, condicoes, eventos, anexos, avaliacoes };
 }
 
 export function useProjeto(): ContextoProjeto {
@@ -53,6 +57,7 @@ const ABAS = [
   { para: '', rotulo: 'Resumo', fim: true },
   { para: 'ficha', rotulo: 'Ficha-perfil' },
   { para: 'proposta', rotulo: 'Proposta madura' },
+  { para: 'avaliacao', rotulo: 'Avaliação econômica' },
   { para: 'parecer', rotulo: 'Parecer' },
   { para: 'historico', rotulo: 'Histórico e anexos' },
 ];

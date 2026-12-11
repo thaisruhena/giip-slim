@@ -190,3 +190,12 @@
 .divergente {
   color: #7A5810;
 }
+
+.teto {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-3);
+  border-left: 3px solid var(--marca);
+  background: var(--marca-suave);
+  font-size: var(--t-s);
+}

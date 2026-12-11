@@ -63,6 +63,8 @@ export interface Parecer {
   nota_ponderada: number | null;
   pesos_usados: Pesos | null;
   pdf_caminho: string | null;
+  teto_economica: number | null;
+  just_acima_teto: string | null;
   autor: string;
   criado_em: string;
 }
@@ -219,6 +221,10 @@ export interface DadosParecer {
   notaPonderada: number;
   pesos: Pesos;
   condicoes: CondicaoNova[];
+  /** Teto sugerido pelo motor para a nota Econômica (só com análise completa salva). */
+  teto?: number | null;
+  /** Obrigatória quando a nota Econômica passa do teto. */
+  justAcimaTeto?: string;
 }
 
 export async function registrarParecerPortao1(projetoId: string, dados: DadosParecer): Promise<string> {
@@ -235,6 +241,8 @@ export async function registrarParecerPortao1(projetoId: string, dados: DadosPar
         prazo: c.prazo,
         responsavel: c.responsavel.trim(),
       })),
+      p_teto: dados.teto ?? null,
+      p_just_acima_teto: dados.justAcimaTeto?.trim() || null,
     }),
   );
   return String(id);
@@ -283,6 +291,8 @@ export async function registrarParecerPortao2(
         prazo: c.prazo,
         responsavel: c.responsavel.trim(),
       })),
+      p_teto: dados.teto ?? null,
+      p_just_acima_teto: dados.justAcimaTeto?.trim() || null,
     }),
   );
   return String(id);

@@ -224,6 +224,7 @@ select.entrada {
 .tabela .direita {
   text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .tabela tbody tr:hover {
