@@ -56,6 +56,8 @@
 }
 
 .preliminar {
+  display: inline-block;
+  margin-left: var(--e-2);
   padding: 1px var(--e-2);
   border: 1px solid var(--detalhe);
   border-radius: var(--raio);
@@ -165,11 +167,14 @@
   font-size: var(--t-s);
 }
 
-.dimLinha {
+:global(.tabela) th.dimLinha {
+  /* Cabeçalho de linha dentro da tabela: mesma altura e divisória das células, sem caixa alta */
+  display: table-cell;
+  vertical-align: middle;
+  padding: var(--e-3);
+  border-bottom: 1px solid var(--linha);
+  background: none;
   position: static;
-  display: flex;
-  gap: var(--e-2);
-  align-items: center;
   font-size: var(--t-s);
   font-weight: 500;
   letter-spacing: 0;

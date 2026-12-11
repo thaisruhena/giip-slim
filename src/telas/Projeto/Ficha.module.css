@@ -156,7 +156,13 @@
   width: 200px;
 }
 
-.itemEstudo {
+:global(.tabela) th.itemEstudo {
+  /* Cabeçalho de linha dentro da tabela: mesma altura e divisória das células, sem caixa alta */
+  display: table-cell;
+  vertical-align: middle;
+  padding: var(--e-3);
+  border-bottom: 1px solid var(--linha);
+  background: none;
   font-weight: 500;
   text-align: left;
   text-transform: none;
