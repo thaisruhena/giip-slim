@@ -36,6 +36,14 @@ A versão 1 é o Banco de Projetos da GIIP funcionando: um sistema web em que a 
 - **Custeio anual após a entrega:** para o percentual sobre o investimento, usa-se a média dos anos preenchidos no custeio por natureza (até 10 anos).
 - **Envio da proposta:** exige só o custo total (que pode mudar o porte); os demais itens aparecem no indicador de completude e pesam no parecer.
 
+### Definições da Etapa 3 (11/12/2026)
+
+- **Nível da avaliação econômica:** o porte define o nível **mínimo** (pequeno: custo por beneficiário; médio: custo-efetividade; grande: análise custo-benefício completa). A equipe pode escolher um nível mais completo, como no exemplo Protásio, que é pequeno pelo valor mas tem ACB completa.
+- **Nível pequeno:** por alternativa, investimento (no ano base) e custeio anual (nos anos seguintes do horizonte), cada um com a categoria de custo para o fator de conversão; resultado = CAE social ÷ beneficiários.
+- **Sensibilidade:** VPL da alternativa recomendada com benefícios −15% e −30%, custos +15% e +30% e taxa de desconto de 6% e 12%. **Valores críticos:** queda dos benefícios e alta dos custos que zeram o VPL, e a taxa que zera o VPL (a TIR).
+- **Teto da nota Econômica:** vale quando o último cálculo salvo do projeto é a análise completa (os 19 alertas só se aplicam a ela). Alerta com justificativa escrita não conta como aberto, como na AvaliaRS.
+- **Histórico de cálculos:** cada "Salvar cálculo" grava uma linha nova em `avaliacoes_economicas`, com entradas, resultados, alertas e a cópia dos parâmetros usados; a tela abre a partir do último cálculo salvo.
+
 ### Fora da versão 1
 
 - Acesso dos órgãos proponentes e do CGIP com login próprio.

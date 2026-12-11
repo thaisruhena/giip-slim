@@ -35,6 +35,7 @@ import {
   type Notas,
 } from '../../dominio/semaforo';
 import { proximoStatusAposParecerPortao1, rotuloAcaoStatus, type Status } from '../../dominio/status';
+import { motivoTeto, tetoNotaEconomica } from '../../motor/analises';
 import { GerarPdfParecer } from './PdfParecer';
 import { useProjeto } from './Projeto';
 import estilos from './Parecer.module.css';
@@ -120,6 +121,22 @@ export function Parecer() {
       )}
     </div>
   );
+}
+
+// ---------------------------------------------------------------- Teto do motor
+
+interface TetoEconomica {
+  valor: 1 | 2 | 3;
+  motivo: string;
+  calculadoEm: string;
+}
+
+/** Teto sugerido pelo motor: vale quando o último cálculo salvo é a análise custo-benefício completa. */
+function useTetoEconomica(): TetoEconomica | null {
+  const { avaliacoes } = useProjeto();
+  const ultima = avaliacoes[0];
+  if (!ultima || ultima.resultados.nivel !== 'completo') return null;
+  return { valor: tetoNotaEconomica(ultima.alertas), motivo: motivoTeto(ultima.alertas), calculadoEm: ultima.calculado_em };
 }
 
 // ---------------------------------------------------------------- Portão 1
@@ -393,16 +410,24 @@ interface PropsFormulario {
   aoRegistrar: () => void;
 }
 
+interface FormParecerTeto {
+  justAcimaTeto: string;
+}
+
 function FormularioParecer({ titulo, explicacao, preliminares, permiteCondicoes, registrar, aoCancelar, aoRegistrar }: PropsFormulario) {
   const { pesos } = useParametros();
-  const { control, register, handleSubmit } = useForm<FormParecer>({ defaultValues: formVazio() });
+  const teto = useTetoEconomica();
+  const { control, register, handleSubmit } = useForm<FormParecer & FormParecerTeto>({
+    defaultValues: { ...formVazio(), justAcimaTeto: '' },
+  });
   const condicoes = useFieldArray({ control, name: 'condicoes' });
-  const valores = useWatch({ control }) as FormParecer;
+  const valores = useWatch({ control }) as FormParecer & FormParecerTeto;
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const [tentou, setTentou] = useState(false);
 
   const notas = valores.notas;
+  const acimaDoTeto = teto !== null && notas.economica !== null && notas.economica !== undefined && notas.economica > teto.valor;
   const completas = DIMENSOES.every((d) => notas[d] !== null && notas[d] !== undefined);
   const notasValidas = completas ? (notas as Notas) : null;
   const semaforo = notasValidas ? calcularSemaforo(notasValidas) : null;
@@ -414,6 +439,9 @@ function FormularioParecer({ titulo, explicacao, preliminares, permiteCondicoes,
     if (notas[d] === null || notas[d] === undefined) pendencias.push(`Dê a nota da dimensão ${NOME_DIMENSAO[d]}.`);
     if (!valores.justificativas[d]?.trim()) pendencias.push(`Escreva a justificativa da dimensão ${NOME_DIMENSAO[d]}.`);
   }
+  if (acimaDoTeto && !valores.justAcimaTeto?.trim()) {
+    pendencias.push(`A nota Econômica está acima do teto sugerido pelo motor (${teto!.valor}): justifique.`);
+  }
   if (pedeCondicoes) {
     if (valores.condicoes.length === 0) pendencias.push('Parecer amarelo exige ao menos uma condição.');
     valores.condicoes.forEach((c, i) => {
@@ -422,7 +450,7 @@ function FormularioParecer({ titulo, explicacao, preliminares, permiteCondicoes,
     });
   }
 
-  async function enviar(dados: FormParecer) {
+  async function enviar(dados: FormParecer & FormParecerTeto) {
     setTentou(true);
     if (pendencias.length > 0 || !notasValidas || notaPonderada === null) return;
     setEnviando(true);
@@ -434,6 +462,8 @@ function FormularioParecer({ titulo, explicacao, preliminares, permiteCondicoes,
         notaPonderada,
         pesos,
         condicoes: pedeCondicoes ? dados.condicoes : [],
+        teto: teto?.valor ?? null,
+        justAcimaTeto: acimaDoTeto ? dados.justAcimaTeto : '',
       });
       aoRegistrar();
     } catch (e) {
@@ -476,6 +506,22 @@ function FormularioParecer({ titulo, explicacao, preliminares, permiteCondicoes,
             Justificativa (obrigatória)
           </label>
           <textarea id={`just-${d}`} className="entrada" rows={3} {...register(`justificativas.${d}`)} />
+          {d === 'economica' && teto && (
+            <div className={estilos.teto}>
+              <p>
+                <strong>Teto sugerido pelo motor: {teto.valor}</strong> · {teto.motivo}{' '}
+                <span className={estilos.nota}>(cálculo salvo em {formatarDataHora(teto.calculadoEm)})</span>
+              </p>
+              {acimaDoTeto && (
+                <>
+                  <label htmlFor="just-acima-teto" className="rotulo">
+                    Justificativa da nota acima do teto (obrigatória)
+                  </label>
+                  <textarea id="just-acima-teto" className="entrada" rows={2} {...register('justAcimaTeto')} />
+                </>
+              )}
+            </div>
+          )}
         </fieldset>
       ))}
 
@@ -632,6 +678,12 @@ function CartaoParecer({ parecer: p, versao }: { parecer: ParecerBanco; versao?:
           ))}
         </tbody>
       </table>
+      {p.teto_economica != null && p.teto_economica < 3 && (
+        <p className={estilos.nota}>
+          Teto sugerido pelo motor para a Econômica: {p.teto_economica}
+          {p.just_acima_teto ? ` · nota acima do teto, justificada: ${p.just_acima_teto}` : ''}
+        </p>
+      )}
       <div className={estilos.botoes}>
         {p.pdf_caminho ? (
           <BotaoBaixar caminho={p.pdf_caminho} nome={`parecer ${p.id}`} rotulo="Baixar PDF do parecer" />

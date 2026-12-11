@@ -37,14 +37,16 @@ interface PropsNumero {
   casas?: number;
   placeholder?: string;
   descricao?: string;
+  /** false para anos: mostra 2026, não 2.026. */
+  agrupar?: boolean;
 }
 
 /**
  * Campo numérico que aceita "1.669.054,52" ou "1669054.52".
  * Mostra o número formatado quando o campo perde o foco.
  */
-export function CampoNumero({ id, valor, aoMudar, moeda = false, casas = 2, placeholder, descricao }: PropsNumero) {
-  const formatar = (v: number | null) => (v === null ? '' : formatarNumero(v, casas));
+export function CampoNumero({ id, valor, aoMudar, moeda = false, casas = 2, placeholder, descricao, agrupar = true }: PropsNumero) {
+  const formatar = (v: number | null) => (v === null ? '' : agrupar ? formatarNumero(v, casas) : String(v));
   const [texto, setTexto] = useState(() => formatar(valor));
   const [valorVisto, setValorVisto] = useState(valor);
   const [invalido, setInvalido] = useState(false);

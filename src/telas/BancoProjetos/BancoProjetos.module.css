@@ -73,3 +73,8 @@
   color: var(--tinta-2);
   text-align: center;
 }
+
+.acoesTopo {
+  display: flex;
+  gap: var(--e-3);
+}

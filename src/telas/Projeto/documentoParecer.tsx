@@ -125,6 +125,12 @@ export function DocumentoParecer({ projeto, parecer, versao, condicoes, geradoEm
               <Text style={s.colJust}>{parecer[`just_${d}`]}</Text>
             </View>
           ))}
+          {parecer.teto_economica != null && parecer.teto_economica < 3 && (
+            <Text style={[s.nota, { marginTop: 4 }]}>
+              Teto sugerido pelo motor para a nota Econômica: {parecer.teto_economica}
+              {parecer.just_acima_teto ? `. Nota acima do teto, justificada: ${parecer.just_acima_teto}` : '.'}
+            </Text>
+          )}
           <Text style={[s.nota, { marginTop: 4 }]}>
             Régua: 0 sem resposta ou sem evidência · 1 resposta genérica, sem dados · 2 com evidência e lacunas · 3 completa e verificável.
           </Text>

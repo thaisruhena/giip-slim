@@ -1,4 +1,5 @@
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Avaliacao } from '../telas/Projeto/Avaliacao';
 import { BancoProjetos } from '../telas/BancoProjetos/BancoProjetos';
 import { Entrar } from '../telas/Entrar/Entrar';
 import { Painel } from '../telas/Painel/Painel';
@@ -34,6 +35,7 @@ export function App() {
                   <Route index element={<Resumo />} />
                   <Route path="ficha" element={<Ficha />} />
                   <Route path="proposta" element={<Proposta />} />
+                  <Route path="avaliacao" element={<Avaliacao />} />
                   <Route path="parecer" element={<Parecer />} />
                   <Route path="historico" element={<Historico />} />
                 </Route>
