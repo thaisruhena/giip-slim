@@ -29,6 +29,8 @@ $$;
 
 -- Dimensões em que analista e revisor diferem em 2 pontos ou mais (últimos pareceres da versão).
 -- Devolve null enquanto não houver os dois pareceres: antes da revisão, não revela nada.
+-- (array_append em vez de "dims || 'texto'": o Postgres lia o texto sem tipo como array e dava
+--  "malformed array literal". Corrigido em 28/11/2026, já aplicado no Supabase do projeto.)
 create or replace function public.divergencia_portao2(p_versao uuid) returns text[]
 language plpgsql stable security definer set search_path = public as $$
 declare
@@ -42,10 +44,10 @@ begin
   select * into r from public.pareceres where versao_id = p_versao and portao = 2 and tipo = 'revisor'
    order by criado_em desc limit 1;
   if a.id is null or r.id is null then return null; end if;
-  if abs(a.nota_estrategica - r.nota_estrategica) >= 2 then dims := dims || 'estrategica'; end if;
-  if abs(a.nota_economica   - r.nota_economica)   >= 2 then dims := dims || 'economica';   end if;
-  if abs(a.nota_financeira  - r.nota_financeira)  >= 2 then dims := dims || 'financeira';  end if;
-  if abs(a.nota_gerencial   - r.nota_gerencial)   >= 2 then dims := dims || 'gerencial';   end if;
+  if abs(a.nota_estrategica - r.nota_estrategica) >= 2 then dims := array_append(dims, 'estrategica'::text); end if;
+  if abs(a.nota_economica   - r.nota_economica)   >= 2 then dims := array_append(dims, 'economica'::text);   end if;
+  if abs(a.nota_financeira  - r.nota_financeira)  >= 2 then dims := array_append(dims, 'financeira'::text);  end if;
+  if abs(a.nota_gerencial   - r.nota_gerencial)   >= 2 then dims := array_append(dims, 'gerencial'::text);   end if;
   return dims;
 end $$;
 
